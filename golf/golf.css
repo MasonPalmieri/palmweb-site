@@ -101,6 +101,20 @@ section{padding:96px 0}
 .price li{padding:8px 0 8px 26px;position:relative;font-size:16px}
 .price li::before{content:"";position:absolute;left:2px;top:16px;width:12px;height:2px;background:var(--brass)}
 .price.alt li{color:rgba(245,241,230,.9)}
+.shop{background:var(--cream)}
+.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.shop-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.shop-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.shop-body{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
+.shop-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.shop-top h3{font-size:26px;margin:0}
+.shop .shop-price{font-family:var(--serif);font-size:30px;color:var(--green);line-height:1}
+.shop-body p{color:var(--ink-2);font-size:16px;line-height:1.55}
+.shop .shop-opts{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase}
+.shop-cta{display:flex;align-items:center;gap:20px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.shop-etsy{color:var(--green);font-weight:600;font-size:15px}
+.shop .shop-note{margin-top:22px;color:var(--ink-3);font-size:14px}
+@media (max-width:860px){.shop-grid{grid-template-columns:1fr}}
 .addon{margin-top:28px;padding:22px 22px 24px;border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--cream)}
 .addon-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .addon .addon-amt{font-family:var(--serif);font-size:30px;line-height:1;color:var(--green)}
