@@ -32,6 +32,7 @@
   <input type="hidden" name="_captcha" value="false">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <input type="hidden" name="paid_checkout" id="paid_checkout" value="no">
+  <input type="hidden" name="live_scoring" id="live_scoring" value="no">
 
   <fieldset>
     <legend>You</legend>
@@ -116,7 +117,7 @@
 
 <footer><div class="wrap"><span>© 2026 PalmWeb · North Attleborough, MA</span><span><a href="mailto:mason@palmweb.net">mason@palmweb.net</a></span></div></footer>
 <script>
-if(new URLSearchParams(location.search).get('paid')==='1'){document.body.classList.add('paid');document.getElementById('paid_checkout').value='yes';try{gtag('event','purchase',{item:'outing-site',value:399,currency:'USD'})}catch(e){}}
+if(new URLSearchParams(location.search).get('paid')==='1'){document.body.classList.add('paid');document.getElementById('paid_checkout').value='yes';if(new URLSearchParams(location.search).get('scoring')==='1'){document.getElementById('live_scoring').value='yes (paid $99)'}try{gtag('event','purchase',{item:'outing-site',value:399,currency:'USD'})}catch(e){}}
 </script>
 </body>
 </html>
