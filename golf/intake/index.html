@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outing Intake Form | PalmWeb Golf Outings</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12372A">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QT7M15L12M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QT7M15L12M');</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@500,600&f[]=switzer@400,500,600&f[]=jetbrains-mono@400,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../golf.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="/golf/">PalmWeb <span>Golf Outings</span></a><nav><a href="/golf/">Home</a></nav></div></header>
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Outing intake</p>
+    <h1>Tell us about your outing.</h1>
+    <p>About 10 minutes. Skip anything you haven't decided yet, since we can fill it in later. Your first draft arrives within 3 business days.</p>
+  </div>
+</div>
+
+<div class="wrap">
+<form class="intake" action="https://formsubmit.co/mason@palmweb.net" method="POST">
+  <div class="paid-banner">Payment received. Thank you. This form is the last step before we start building.</div>
+  <input type="hidden" name="_subject" value="New golf outing intake">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://palmweb.net/golf/intake/thanks.html">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="hidden" name="paid_checkout" id="paid_checkout" value="no">
+
+  <fieldset>
+    <legend>You</legend>
+    <p class="legend-sub">Who we'll send the draft to.</p>
+    <div class="row">
+      <div><label for="contact_name">Your name</label><input id="contact_name" name="contact_name" required autocomplete="name"></div>
+      <div><label for="email">Email <small>(same as checkout, please)</small></label><input id="email" type="email" name="email" required autocomplete="email"></div>
+    </div>
+    <div class="row">
+      <div><label for="phone">Phone</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
+      <div><label for="organization">Organization or charity</label><input id="organization" name="organization" required></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>The outing</legend>
+    <p class="legend-sub">The basics golfers need to know.</p>
+    <label for="event_name">Event name <small>(e.g. 5th Annual Smith Memorial Golf Classic)</small></label><input id="event_name" name="event_name" required>
+    <div class="row">
+      <div><label for="event_date">Date</label><input id="event_date" name="event_date" placeholder="June 14, 2027"></div>
+      <div><label for="rain_date">Rain date <small>(optional)</small></label><input id="rain_date" name="rain_date"></div>
+    </div>
+    <div class="row">
+      <div><label for="course">Golf course</label><input id="course" name="course"></div>
+      <div><label for="course_address">Course address</label><input id="course_address" name="course_address"></div>
+    </div>
+    <div class="row">
+      <div><label for="format">Format</label>
+        <select id="format" name="format"><option>Four-person scramble</option><option>Best ball</option><option>Shamble</option><option>Stroke play</option><option>Not sure yet</option></select></div>
+      <div><label for="field_size">Field size <small>(golfers)</small></label><input id="field_size" name="field_size" placeholder="144"></div>
+    </div>
+    <label for="schedule">Schedule <small>(registration, shotgun start, lunch, dinner, awards)</small></label>
+    <textarea id="schedule" name="schedule" placeholder="10:30 Registration & lunch&#10;12:00 Shotgun start&#10;5:30 Dinner, raffle & awards"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Pricing</legend>
+    <p class="legend-sub">What golfers and sponsors pay.</p>
+    <div class="row">
+      <div><label for="price_single">Single golfer</label><input id="price_single" name="price_single" placeholder="$150"></div>
+      <div><label for="price_foursome">Foursome</label><input id="price_foursome" name="price_foursome" placeholder="$550"></div>
+    </div>
+    <div class="row">
+      <div><label for="price_dinner">Dinner only <small>(optional)</small></label><input id="price_dinner" name="price_dinner"></div>
+      <div><label for="price_hole">Hole sponsor sign</label><input id="price_hole" name="price_hole" placeholder="$150"></div>
+    </div>
+    <label for="sponsor_tiers">Sponsor tiers and what each one gets</label>
+    <textarea id="sponsor_tiers" name="sponsor_tiers" placeholder="Title $5,000: logo on everything, 2 foursomes, banner at dinner&#10;Gold $2,500: 1 foursome, logo on cart signs&#10;..."></textarea>
+    <label for="contests">Contests and extras <small>(hole-in-one prize, longest drive, raffle, mulligans)</small></label>
+    <textarea id="contests" name="contests"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your cause</legend>
+    <p class="legend-sub">This is what gets people to sign up.</p>
+    <label for="cause">What does the outing support, and why does it matter?</label>
+    <textarea id="cause" name="cause" placeholder="A few sentences is plenty. We'll polish it."></textarea>
+    <label for="goal">Fundraising goal <small>(optional, shown as a progress bar)</small></label><input id="goal" name="goal" placeholder="$40,000">
+    <label for="website">Your organization's website or Facebook page</label><input id="website" name="website" placeholder="https://">
+  </fieldset>
+
+  <fieldset>
+    <legend>Payments and address</legend>
+    <p class="legend-sub">Money goes directly to you, never through PalmWeb.</p>
+    <div class="row">
+      <div><label for="payments">How should people pay?</label>
+        <select id="payments" name="payments"><option>Stripe, and we already have an account</option><option>Stripe, but please help us set it up</option><option>PayPal</option><option>Zeffy</option><option>Check only for now</option></select></div>
+      <div><label for="domain">Web address</label>
+        <select id="domain" name="domain"><option>Free address is fine</option><option>We have a domain to connect</option><option>Help us pick and buy one</option></select></div>
+    </div>
+    <label for="notes">Anything else? <small>(colors, past-year links, photos you'll send)</small></label>
+    <textarea id="notes" name="notes"></textarea>
+    <p class="note">Email your logo and any photos to <a href="mailto:mason@palmweb.net">mason@palmweb.net</a> whenever they're ready.</p>
+  </fieldset>
+
+  <div class="submit-row">
+    <button class="btn btn-green" type="submit">Send intake form</button>
+    <span class="note" style="margin:0">Haven't booked yet? <a href="https://buy.stripe.com/9B6aEZbnV7C244x7VC9Ve02">Book your site for $399</a>.</span>
+  </div>
+</form>
+</div>
+
+<footer><div class="wrap"><span>© 2026 PalmWeb · North Attleborough, MA</span><span><a href="mailto:mason@palmweb.net">mason@palmweb.net</a></span></div></footer>
+<script>
+if(new URLSearchParams(location.search).get('paid')==='1'){document.body.classList.add('paid');document.getElementById('paid_checkout').value='yes';try{gtag('event','purchase',{item:'outing-site',value:399,currency:'USD'})}catch(e){}}
+</script>
+</body>
+</html>

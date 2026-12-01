@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample: 6th Annual Blackstone Valley Pantry Golf Classic | Built by PalmWeb</title>
+<meta name="description" content="Sample charity golf outing website built by PalmWeb.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2742">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QT7M15L12M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QT7M15L12M');</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=boska@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2742;--navy-2:#18375A;--kelly:#2E7D4F;--kelly-2:#256841;--gold:#E3B448;--sky:#EEF3F7;--paper:#FFFFFF;--ink:#0E1A26;--ink-2:#44525F;--line:#DCE3EA;--r:10px;--serif:'Boska',Georgia,serif;--sans:'Satoshi',-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.demo-bar{background:var(--gold);color:var(--navy);font-size:14px;font-weight:500;text-align:center;padding:9px 16px}
+.demo-bar a{font-weight:700}
+nav.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+nav.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+nav.top .logo{font-family:var(--serif);font-weight:700;font-size:20px;text-decoration:none}
+nav.top .links a{text-decoration:none;font-size:15px;margin-left:22px;opacity:.88}
+nav.top .links a.reg{background:var(--kelly);padding:9px 16px;border-radius:999px;opacity:1;font-weight:700}
+.hero{position:relative;color:#fff;background:var(--navy) url('../img/hero-fairway.jpg') center 60%/cover;min-height:78vh;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,39,66,.92) 0%,rgba(15,39,66,.6) 55%,rgba(15,39,66,.2) 100%)}
+.hero .wrap{position:relative;padding:80px 22px}
+.kicker{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1.02;max-width:760px;margin:14px 0 20px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:17px;margin-bottom:30px}
+.meta b{color:var(--gold);font-weight:700;margin-right:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-k{background:var(--kelly);color:#fff}.btn-k:hover{background:var(--kelly-2)}
+.btn-o{border-color:#fff;color:#fff;background:transparent}
+.btn-n{background:var(--navy);color:#fff}
+.btn-g{background:var(--gold);color:var(--navy)}
+.goal{background:var(--navy-2);color:#fff}
+.goal .wrap{display:grid;grid-template-columns:1fr 2fr;gap:28px;align-items:center;padding:28px 22px}
+.goal b{font-family:var(--serif);font-size:34px}
+.bar{height:14px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,var(--kelly),var(--gold));border-radius:999px}
+.goal small{display:flex;justify-content:space-between;margin-top:8px;opacity:.8;font-size:14px}
+section{padding:88px 0}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4vw,48px);line-height:1.05;margin:10px 0 16px}
+.sub{color:var(--ink-2);max-width:640px;font-size:18px}
+.k2{color:var(--kelly)}
+.reg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.tile{border:1.5px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column}
+.tile.hot{border-color:var(--kelly);box-shadow:0 10px 30px -18px rgba(46,125,79,.6)}
+.tile h3{font-size:20px}
+.tile .p{font-family:var(--serif);font-size:48px;font-weight:700;margin:8px 0}
+.tile ul{list-style:none;color:var(--ink-2);font-size:15px;margin-bottom:22px;flex:1}
+.tile li{padding:5px 0 5px 22px;position:relative}
+.tile li::before{content:"";position:absolute;left:0;top:13px;width:10px;height:10px;border-radius:50%;background:var(--kelly)}
+.sched{background:var(--sky)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:3px solid var(--navy)}
+.timeline div{padding:22px 18px 0 0}
+.timeline time{display:block;font-family:var(--serif);font-weight:700;font-size:28px;color:var(--navy)}
+.timeline span{color:var(--ink-2);font-size:15px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.tier{background:var(--navy);color:#fff;border-radius:var(--r);padding:26px;display:flex;flex-direction:column}
+.tier.t1{background:linear-gradient(160deg,#0F2742,#23507F)}
+.tier .lvl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.tier .p{font-family:var(--serif);font-size:38px;font-weight:700;margin:8px 0 12px}
+.tier ul{list-style:none;font-size:14.5px;opacity:.9;flex:1;margin-bottom:20px}
+.tier li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.tier .left{font-size:13px;color:var(--gold);margin-bottom:12px}
+.wall{margin-top:56px}
+.wall h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:16px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.logos span{border:1px solid var(--line);border-radius:8px;height:72px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:14px;color:var(--navy);padding:8px;line-height:1.2}
+.logos span.open{border-style:dashed;color:var(--kelly);font-weight:500}
+.cause{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.cause img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.stats{display:flex;gap:36px;margin:26px 0}
+.stats b{display:block;font-family:var(--serif);font-size:36px;color:var(--kelly)}
+.stats span{font-size:14px;color:var(--ink-2)}
+.donate{background:var(--kelly);color:#fff;text-align:center}
+.donate .amts{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:28px 0}
+.donate .amts button{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:12px 22px;font:700 16px var(--sans);cursor:pointer}
+.donate .amts button[aria-pressed="true"]{background:#fff;color:var(--kelly)}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.details div{border-left:3px solid var(--gold);padding:4px 0 4px 18px}
+.details h3{font-size:18px;margin-bottom:6px}
+.details p{color:var(--ink-2);font-size:15.5px}
+footer{background:var(--navy);color:rgba(255,255,255,.75);padding:44px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-size:15px;max-width:calc(100% - 32px);box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .25s ease,opacity .25s ease;z-index:50;opacity:0;visibility:hidden}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast a{color:var(--gold);font-weight:700}
+@media(max-width:900px){.reg-grid,.tiers{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr;row-gap:20px}.logos{grid-template-columns:repeat(3,1fr)}.cause,.goal .wrap{grid-template-columns:1fr}.details{grid-template-columns:1fr}nav.top .links a:not(.reg){display:none}}
+@media(max-width:600px){section{padding:60px 0}.reg-grid,.tiers{grid-template-columns:1fr}.hero{min-height:auto}.btns .btn{width:100%}.stats{gap:22px}.logos{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="demo-bar">This is a sample outing site built by PalmWeb. The event and sponsors are made up. <a href="/golf/">Get one for your outing for $399 →</a></div>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#">BV Pantry Classic</a>
+  <div class="links"><a href="#schedule">Schedule</a><a href="#sponsor">Sponsor</a><a href="#cause">Our cause</a><a href="#register" class="reg">Register</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">6th Annual · Benefiting the Blackstone Valley Food Pantry</span>
+  <h1>Blackstone Valley Pantry Golf Classic</h1>
+  <div class="meta"><span><b>When</b>Friday, June 11, 2027</span><span><b>Where</b>Ledgemere Country Club</span><span><b>Format</b>Four-person scramble</span></div>
+  <div class="btns"><a class="btn btn-k" href="#register">Register a foursome</a><a class="btn btn-o" href="#sponsor">Become a sponsor</a></div>
+</div></header>
+
+<div class="goal"><div class="wrap">
+  <div><b>$24,800</b> raised so far</div>
+  <div><div class="bar"><i></i></div><small><span>62% of our $40,000 goal</span><span>98 of 144 golfer spots filled</span></small></div>
+</div></div>
+
+<section id="register"><div class="wrap">
+  <span class="kicker k2">Register</span>
+  <h2>Grab your spot on the tee sheet.</h2>
+  <p class="sub">Every registration includes greens fees, cart, lunch at the turn, dinner and a tee gift. Last year we sold out three weeks early.</p>
+  <div class="reg-grid">
+    <div class="tile"><h3>Single golfer</h3><p class="p">$150</p><ul><li>18 holes with cart</li><li>Lunch, dinner and open bar</li><li>We'll place you with a group</li></ul><button class="btn btn-n demo">Register</button></div>
+    <div class="tile hot"><h3>Foursome</h3><p class="p">$550</p><ul><li>Save $50 over four singles</li><li>Your own team name on the leaderboard</li><li>Four mulligans included</li></ul><button class="btn btn-k demo">Register a foursome</button></div>
+    <div class="tile"><h3>Dinner only</h3><p class="p">$60</p><ul><li>Dinner, raffle and awards</li><li>Join us at 5:30 pm</li><li>Perfect for non-golfers</li></ul><button class="btn btn-n demo">Get dinner tickets</button></div>
+  </div>
+</div></section>
+
+<section class="sched" id="schedule"><div class="wrap">
+  <span class="kicker k2">Schedule</span>
+  <h2>Day of the Classic</h2>
+  <div class="timeline">
+    <div><time>10:30</time><span>Check-in, range and boxed lunch</span></div>
+    <div><time>12:00</time><span>Shotgun start</span></div>
+    <div><time>5:00</time><span>Cocktails on the clubhouse patio</span></div>
+    <div><time>5:30</time><span>Dinner, raffle and awards</span></div>
+  </div>
+  <div class="details">
+    <div><h3>Contests</h3><p>A $10,000 hole-in-one on #7, plus longest drive, closest to the pin and a putting contest.</p></div>
+    <div><h3>Rain date</h3><p>If the weather doesn't cooperate, we'll play Friday, June 18. We'll email every registered golfer by 7 am.</p></div>
+    <div><h3>Getting there</h3><p>Ledgemere Country Club has free parking at the clubhouse. Bag drop is at the front circle.</p></div>
+  </div>
+</div></section>
+
+<section id="sponsor"><div class="wrap">
+  <span class="kicker k2">Sponsor</span>
+  <h2>Put your business in front of 144 golfers.</h2>
+  <p class="sub">Sponsors keep the pantry stocked all summer. Every package is tax-deductible, and your logo goes up here as soon as you commit.</p>
+  <div class="tiers">
+    <div class="tier t1"><span class="lvl">Title</span><p class="p">$5,000</p><p class="left">1 of 1 available</p><ul><li>Name in the event title</li><li>Two foursomes</li><li>Banner at dinner</li><li>Logo on every sign</li></ul><button class="btn btn-g demo">Claim title</button></div>
+    <div class="tier"><span class="lvl">Gold</span><p class="p">$2,500</p><p class="left">2 of 4 left</p><ul><li>One foursome</li><li>Logo on golf carts</li><li>Recognition at dinner</li></ul><button class="btn btn-g demo">Sponsor gold</button></div>
+    <div class="tier"><span class="lvl">Silver</span><p class="p">$1,000</p><p class="left">5 of 8 left</p><ul><li>Two golfers</li><li>Logo on the site and dinner slides</li></ul><button class="btn btn-g demo">Sponsor silver</button></div>
+    <div class="tier"><span class="lvl">Hole sponsor</span><p class="p">$150</p><p class="left">11 of 18 holes left</p><ul><li>18×24 sign on a tee box</li><li>Name on the website</li></ul><button class="btn btn-g demo">Sponsor a hole</button></div>
+  </div>
+  <div class="wall">
+    <h3>Thank you to our 2027 sponsors</h3>
+    <div class="logos"><span>Valley Hardware</span><span>Millbrook Dental</span><span>Kearney Insurance</span><span>Route 1 Auto Body</span><span>The Corner Deli</span><span>Northgate Realty</span><span>Hanlon &amp; Sons</span><span>Pine St. Bakery</span><span class="open">Your logo here</span><span class="open">Your logo here</span><span class="open">Your logo here</span><span class="open">Your logo here</span></div>
+  </div>
+</div></section>
+
+<section id="cause" class="sched"><div class="wrap cause">
+  <img src="../img/outing-carts.jpg" alt="Golf carts lined up on the morning of the Classic" width="1400" height="1050">
+  <div>
+    <span class="kicker k2">Our cause</span>
+    <h2>Every foursome feeds a family for a month.</h2>
+    <p class="sub">The Blackstone Valley Food Pantry serves more than 600 local families every week. Summer is our hardest season because school meals stop. Every dollar from the Classic stays here in the Valley.</p>
+    <div class="stats"><div><b>600+</b><span>families each week</span></div><div><b>$31k</b><span>raised in 2026</span></div><div><b>100%</b><span>stays local</span></div></div>
+  </div>
+</div></section>
+
+<section class="donate"><div class="wrap">
+  <span class="kicker" style="color:var(--gold)">Can't make it?</span>
+  <h2>Donate to the pantry.</h2>
+  <p style="max-width:560px;margin:0 auto;opacity:.92">Even if you don't golf, you can still help fill the shelves this summer.</p>
+  <div class="amts"><button aria-pressed="false">$25</button><button aria-pressed="true">$50</button><button aria-pressed="false">$100</button><button aria-pressed="false">$250</button></div>
+  <button class="btn btn-g demo">Donate now</button>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Blackstone Valley Pantry Golf Classic · questions? classic@example.org</span>
+  <span>Sample site · Built by <a href="/golf/">PalmWeb Golf Outings</a></span>
+</div></footer>
+
+<div class="toast" role="status" aria-live="polite">On your site, this button opens your own checkout. <a href="/golf/">Get your site</a></div>
+<script>
+const t=document.querySelector('.toast');let h;
+document.querySelectorAll('.demo').forEach(b=>b.addEventListener('click',()=>{t.classList.add('show');clearTimeout(h);h=setTimeout(()=>t.classList.remove('show'),3600)}));
+document.querySelectorAll('.amts button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.amts button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true')}));
+</script>
+</body>
+</html>
