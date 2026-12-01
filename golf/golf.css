@@ -103,7 +103,7 @@ section{padding:96px 0}
 .price.alt li{color:rgba(245,241,230,.9)}
 .addon{margin-top:28px;padding:22px 22px 24px;border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--cream)}
 .addon-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.addon-amt{font-family:var(--serif);font-size:30px;line-height:1;color:var(--green)}
+.addon .addon-amt{font-family:var(--serif);font-size:30px;line-height:1;color:var(--green)}
 .addon h4{font-family:var(--serif);font-size:22px;margin:6px 0 8px;color:var(--ink)}
 .addon p{font-size:15px;color:var(--ink-2);line-height:1.55}
 .addon .btn{margin-top:16px}
