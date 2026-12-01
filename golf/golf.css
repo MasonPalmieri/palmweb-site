@@ -156,3 +156,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-o
   .price .amt{font-size:48px}
   .fee-table th,.fee-table td{padding:12px 10px;font-size:14px}
 }
+
+/* studio (brief) */
+.studio{background:var(--cream);border-top:1px solid var(--line)}
+.studio-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.work{list-style:none}
+.work li{border-bottom:1px solid var(--line)}
+.work a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;text-decoration:none}
+.work a:hover b{text-decoration:underline}
+.work b{font-size:17px}
+.work span{color:var(--ink-3);font-size:14px;text-align:right}
+@media (max-width:900px){.studio-grid{grid-template-columns:1fr;gap:32px}}
