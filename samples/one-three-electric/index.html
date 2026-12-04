@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Three Electric Inc. — Licensed &amp; Insured Electrical Contractors | NYC · NJ · Hudson Valley · FL</title>
+  <meta name="description" content="Family-owned electrical contractor serving New York City, New Jersey, the Hudson Valley and Florida. Electrical, fire alarm, low voltage, voice/data, AV, security and UL-listed prefabrication.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="One Three Electric Inc. — Sample redesign by PalmWeb">
+  <meta property="og:image" content="https://palmweb.net/samples/one-three-electric/assets/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0E1114; --ink-2:#161B20; --steel:#5D9AC6; --steel-d:#3F7FAE; --steel-l:#D7E6F1;
+      --paper:#F4F5F7; --white:#fff; --text:#1B1F23; --muted:#5B6268; --line:#DDE1E6; --line-d:rgba(255,255,255,.1);
+      --display:'Barlow Condensed',Impact,sans-serif; --body:'Barlow',system-ui,sans-serif;
+      --wrap:1200px; --ease:cubic-bezier(.16,1,.3,1);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+    body{font-family:var(--body);font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.6;color:var(--text);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%;height:auto}
+    a{color:inherit}
+    button,input{font:inherit;color:inherit}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+    h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+    h2{font-size:clamp(2.25rem,1.5rem + 3vw,4rem)}
+    .kicker{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:700;font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel-d)}
+    .kicker::before{content:'';width:22px;height:3px;background:var(--steel)}
+    .dark .kicker{color:var(--steel)}
+    section{padding:clamp(4rem,8vw,7rem) 0}
+    .dark{background:var(--ink);color:#E8ECEF}
+    .dark p{color:#A9B2BA}
+    .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.5rem;font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .btn--steel{background:var(--steel);color:var(--ink)}
+    .btn--steel:hover{background:#79ADD3}
+    .btn--line{border-color:rgba(255,255,255,.4);color:#fff}
+    .btn--line:hover{border-color:#fff}
+    .btn--ink{background:var(--ink);color:#fff}
+    .btn--ink:hover{background:#252C33}
+    .btn svg{width:18px;height:18px}
+
+    /* demo ribbon */
+    .demo{background:var(--steel);color:var(--ink);font-size:.8125rem;font-weight:600;text-align:center;padding:.45rem 1rem}
+    .demo a{font-weight:700}
+
+    /* header */
+    .hdr{position:sticky;top:0;z-index:40;background:rgba(244,245,247,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .hdr__in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+    .hdr__logo img{height:46px;width:auto}
+    .hdr nav{display:flex;align-items:center;gap:1.75rem}
+    .hdr nav a.l{font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+    .hdr nav a.l:hover{color:var(--ink)}
+    .hdr .btn{padding:.6rem 1rem;font-size:.95rem}
+    @media (max-width:900px){.hdr nav a.l{display:none}}
+    @media (max-width:420px){.hdr .btn--quote{display:none}}
+
+    /* hero */
+    .hero{position:relative;padding:0;min-height:min(88vh,760px);display:flex;align-items:flex-end;background:var(--ink);color:#fff;overflow:hidden}
+    .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,17,20,.92) 0%,rgba(14,17,20,.7) 45%,rgba(14,17,20,.2) 100%),linear-gradient(0deg,rgba(14,17,20,.85),transparent 40%)}
+    .hero__c{position:relative;z-index:1;padding-top:clamp(4rem,10vw,7rem);padding-bottom:clamp(2.5rem,5vw,3.5rem);width:100%}
+    .hero h1{font-size:clamp(3rem,1.6rem + 6.4vw,7rem);max-width:11ch;margin:1.1rem 0 1.25rem}
+    .hero h1 span{color:var(--steel)}
+    .hero p.lede{font-size:clamp(1.05rem,1rem + .4vw,1.3rem);color:#C9D1D8;max-width:46ch}
+    .hero__ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+    .hero__areas{display:flex;flex-wrap:wrap;margin-top:3rem;border-top:1px solid var(--line-d)}
+    .hero__areas span{flex:1 1 auto;padding:1rem 1.5rem 0 0;font-family:var(--display);font-weight:700;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:#E8ECEF}
+    .hero__areas span::before{content:'';display:inline-block;width:7px;height:7px;background:var(--steel);margin-right:.6rem;vertical-align:middle}
+
+    /* stats */
+    .stats{padding:0;background:var(--white);border-bottom:1px solid var(--line)}
+    .stats__row{display:grid;grid-template-columns:repeat(4,1fr)}
+    .stat{padding:2rem 1.5rem;border-left:1px solid var(--line)}
+    .stat:first-child{border-left:0;padding-left:0}
+    .stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2rem,1.5rem + 2vw,3rem);line-height:1;color:var(--ink)}
+    .stat span{font-size:.9rem;color:var(--muted)}
+    @media (max-width:800px){.stats__row{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+    /* services */
+    .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+    .sh h2{margin-top:.75rem;max-width:14ch}
+    .sh p{max-width:42ch;color:var(--muted)}
+    .svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .svc__i{background:var(--white);padding:2rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s}
+    .svc__i:hover{background:var(--steel-l)}
+    .svc__i svg{width:34px;height:34px;color:var(--steel-d);margin-bottom:1.25rem}
+    .svc__i h3{font-size:1.75rem;margin-bottom:.4rem}
+    .svc__i p{font-size:.95rem;color:var(--muted)}
+    @media (max-width:860px){.svc{grid-template-columns:1fr 1fr}}
+    @media (max-width:520px){.svc{grid-template-columns:1fr}}
+
+    /* projects */
+    .proj__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+    .proj__img img{aspect-ratio:4/3;object-fit:cover;width:100%}
+    .proj h2{margin:.75rem 0 1.25rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem}
+    .tags span{font-size:.9rem;font-weight:500;padding:.45rem .85rem;border:1px solid var(--line-d);color:#E8ECEF}
+    @media (max-width:860px){.proj__grid{grid-template-columns:1fr}}
+
+    /* prefab */
+    .pre__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+    .pre h2{margin:.75rem 0 1.5rem}
+    .pre__list{list-style:none;display:grid;gap:1.1rem}
+    .pre__list li{display:grid;grid-template-columns:2.5rem 1fr;gap:.75rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+    .pre__list li b{font-family:var(--display);font-size:1.6rem;color:var(--steel-d);line-height:1}
+    .pre__list li p{color:var(--muted)}
+    .pre__img img{aspect-ratio:4/3;object-fit:cover;width:100%}
+    @media (max-width:860px){.pre__grid{grid-template-columns:1fr}.pre__img{order:-1}}
+
+    /* bidding quote */
+    .bid{background:var(--steel);color:var(--ink);padding:clamp(3.5rem,7vw,5.5rem) 0}
+    .bid__in{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+    .bid h2{font-size:clamp(2rem,1.4rem + 2.6vw,3.5rem)}
+    .bid p{font-size:1.1rem;max-width:52ch}
+    .bid p+p{margin-top:.85rem}
+    @media (max-width:860px){.bid__in{grid-template-columns:1fr}}
+
+    /* family */
+    .fam__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .fam__c{background:var(--ink-2);border:1px solid var(--line-d);padding:2rem;display:flex;flex-direction:column}
+    .fam__c h3{font-size:1.9rem;color:#fff;margin-bottom:.75rem}
+    .fam__c ul{list-style:none;margin:1rem 0 1.5rem;display:grid;gap:.45rem;font-size:.95rem;color:#C9D1D8}
+    .fam__c li::before{content:'—';color:var(--steel);margin-right:.5rem}
+    .fam__c a.more{margin-top:auto;font-family:var(--display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);text-decoration:none}
+    .fam__c a.more:hover{color:#fff}
+    .fam__img img{aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:1.5rem}
+    @media (max-width:960px){.fam__grid{grid-template-columns:1fr}}
+
+    /* pay */
+    .pay__grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2.5rem,6vw,5rem);align-items:start}
+    .pay h2{margin:.75rem 0 1.25rem}
+    .pay__points{list-style:none;margin-top:1.75rem;display:grid;gap:.8rem}
+    .pay__points li{display:flex;gap:.75rem;color:var(--muted)}
+    .pay__points svg{flex:none;width:20px;height:20px;color:var(--steel-d);margin-top:.15rem}
+    .card{background:var(--white);border:1px solid var(--line);box-shadow:0 20px 50px rgba(14,17,20,.08)}
+    .card__h{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;background:var(--ink);color:#fff}
+    .card__h b{font-family:var(--display);font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase}
+    .card__h span{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:#A9B2BA}
+    .card__h svg{width:14px;height:14px}
+    .card form{padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .fld{display:flex;flex-direction:column;gap:.35rem}
+    .fld--full{grid-column:1/-1}
+    .fld label{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .fld input{border:1px solid var(--line);background:var(--paper);padding:.8rem .9rem;font-size:1rem;border-radius:0;transition:border-color .2s,background .2s}
+    .fld input:focus{outline:none;border-color:var(--steel-d);background:#fff}
+    .amt{position:relative}
+    .amt::before{content:'$';position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+    .amt input{padding-left:1.8rem;width:100%}
+    .seg{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+    .seg label{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.75rem;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--muted);text-transform:none;letter-spacing:0}
+    .seg input{position:absolute;opacity:0}
+    .seg label:has(input:checked){background:var(--steel-l);color:var(--ink)}
+    .seg label:first-child{border-right:1px solid var(--line)}
+    .seg label:has(input:focus-visible){outline:2px solid var(--steel-d);outline-offset:-2px}
+    .fee{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);padding-top:.5rem;border-top:1px dashed var(--line)}
+    .fee b{color:var(--ink);font-size:1.15rem}
+    .card .btn{grid-column:1/-1;justify-content:center;width:100%}
+    .card__note{grid-column:1/-1;font-size:.8rem;color:var(--muted);text-align:center}
+    .card__done{display:none;padding:2.5rem 1.5rem;text-align:center}
+    .card__done svg{width:52px;height:52px;color:var(--steel-d);margin:0 auto 1rem}
+    .card__done h3{font-size:2rem;margin-bottom:.5rem}
+    .card__done p{color:var(--muted);max-width:36ch;margin:0 auto 1.5rem}
+    .card.is-done form{display:none}
+    .card.is-done .card__done{display:block}
+    .err{grid-column:1/-1;display:none;font-size:.9rem;color:#B23B2E}
+    .err.on{display:block}
+    @media (max-width:860px){.pay__grid{grid-template-columns:1fr}}
+    @media (max-width:480px){.card form{grid-template-columns:1fr}}
+
+    /* contact */
+    .ct__grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,6vw,5rem)}
+    .ct h2{margin:.75rem 0 1.25rem}
+    .ct form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .ct .fld input,.ct .fld select,.ct .fld textarea{border:1px solid rgba(255,255,255,.15);background:var(--ink-2);color:#fff;padding:.8rem .9rem;font:inherit;border-radius:0}
+    .ct .fld label{color:#A9B2BA}
+    .ct .fld textarea{min-height:120px;resize:vertical}
+    .ct .fld select option{color:var(--ink)}
+    .ct .fld input:focus,.ct .fld select:focus,.ct .fld textarea:focus{outline:none;border-color:var(--steel)}
+    .ct__ok{grid-column:1/-1;display:none;padding:1rem;border:1px solid var(--steel);color:#fff}
+    .ct__ok.on{display:block}
+    @media (max-width:860px){.ct__grid{grid-template-columns:1fr}}
+    @media (max-width:480px){.ct form{grid-template-columns:1fr}}
+
+    .ftr{background:#080A0C;color:#8A939B;padding:2rem 0;font-size:.875rem}
+    .ftr__in{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .ftr a{color:#C9D1D8}
+    :focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <div class="demo">Sample redesign by <a href="https://palmweb.net">PalmWeb</a> for One Three Electric Inc. Payment portal is a demo; no cards are charged.</div>
+
+  <header class="hdr">
+    <div class="wrap hdr__in">
+      <a class="hdr__logo" href="#top" aria-label="One Three Electric home"><img src="assets/logo.png" alt="One Three Electric" width="600" height="463"></a>
+      <nav aria-label="Main">
+        <a class="l" href="#services">Services</a>
+        <a class="l" href="#prefab">Prefabrication</a>
+        <a class="l" href="#bidding">Bidding</a>
+        <a class="l" href="#family">Our Companies</a>
+        <a class="btn btn--line btn--quote" href="#pay" style="border-color:var(--ink);color:var(--ink)">Pay Invoice</a>
+        <a class="btn btn--steel" href="#contact">Get a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="assets/hero.jpg" alt="Electricians installing conduit on a high-rise floor under construction" width="1800" height="1012" fetchpriority="high">
+      <div class="wrap hero__c">
+        <span class="kicker">Licensed &amp; insured electrical contractors</span>
+        <h1>Unleashing power into <span>every project.</span></h1>
+        <p class="lede">Family-owned and operated, with decades of union and non-union experience, from single-family homes to high-rise towers, schools and manufacturing plants.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--steel" href="#contact">Submit a Service Inquiry
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--line" href="#pay">Pay an Invoice</a>
+        </div>
+        <div class="hero__areas">
+          <span>New York City</span><span>New Jersey</span><span>Hudson Valley, NY</span><span>Florida</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="At a glance">
+      <div class="wrap stats__row">
+        <div class="stat"><b>25+</b><span>Years in UL-listed prefabrication</span></div>
+        <div class="stat"><b>4</b><span>States served</span></div>
+        <div class="stat"><b>USDOL</b><span>Approved apprenticeship sponsor</span></div>
+        <div class="stat"><b>OSHA 30</b><span>&amp; SST 10 certified graduates</span></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="sh">
+          <div><span class="kicker">What we do</span><h2>Full-scope electrical services</h2></div>
+          <p>One contractor for every system in the building, from power to the cameras on the door.</p>
+        </div>
+        <div class="svc">
+          <div class="svc__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Electrical</h3><p>Power distribution, lighting, service upgrades and branch wiring for new builds and renovations.</p></div>
+          <div class="svc__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 10 9 8 12 3z"/><path d="M12 21a2.5 2.5 0 0 1-2.5-2.5c0-1.6 2.5-3.5 2.5-3.5s2.5 1.9 2.5 3.5A2.5 2.5 0 0 1 12 21z"/></svg><h3>Fire Alarm</h3><p>Code-compliant detection, notification and monitoring systems, installed and inspection-ready.</p></div>
+          <div class="svc__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg><h3>Low Voltage</h3><p>Control wiring, building systems and structured cabling run clean and labeled.</p></div>
+          <div class="svc__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6"/><rect x="3" y="14" width="18" height="6"/><path d="M7 7h.01M7 17h.01"/></svg><h3>Voice / Data</h3><p>Network backbones, data drops and telecom rooms for offices, schools and retail.</p></div>
+          <div class="svc__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13"/><path d="M8 21h8M12 17v4"/></svg><h3>AV</h3><p>Conference rooms, displays and sound systems wired and integrated with the rest of the build.</p></div>
+          <div class="svc__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/></svg><h3>Security</h3><p>Access control, cameras and intrusion systems, planned alongside power from day one.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark proj">
+      <div class="wrap proj__grid">
+        <div class="proj__img"><img src="assets/panel.jpg" alt="Electrician testing a commercial electrical panel" width="1800" height="1350" loading="lazy"></div>
+        <div>
+          <span class="kicker">Our experience</span>
+          <h2>Union &amp; non-union, every building type.</h2>
+          <p>Decades of experience on jobs of every size, with sponsoring-contractor status for USDOL-approved indentured apprenticeship programs.</p>
+          <div class="tags">
+            <span>Single-family dwellings</span><span>High-rise residential</span><span>Fire alarm systems</span><span>Commercial offices</span><span>Shopping malls</span><span>Retail spaces</span><span>Schools</span><span>Warehousing &amp; manufacturing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pre" id="prefab">
+      <div class="wrap pre__grid">
+        <div>
+          <span class="kicker">How we're different</span>
+          <h2>Prefabrication that keeps jobs on schedule.</h2>
+          <ul class="pre__list">
+            <li><b>01</b><p>Over 25 years of experience in prefabrication and offsite manufacturing of UL-listed electrical systems.</p></li>
+            <li><b>02</b><p>Strategic partnership with Gator-Made Electrical Prefabrication.</p></li>
+            <li><b>03</b><p>Built three successful prefab shops, one a UL-listed product known as Gator-Made Electrical Prefabrication.</p></li>
+            <li><b>04</b><p>Engineering and design built into the process for faster job sites, tighter schedules and smoother inspections.</p></li>
+          </ul>
+        </div>
+        <div class="pre__img"><img src="assets/prefab.jpg" alt="Electrical prefabrication shop with pre-assembled conduit racks" width="1800" height="1350" loading="lazy"></div>
+      </div>
+    </section>
+
+    <section class="bid" id="bidding">
+      <div class="wrap bid__in">
+        <h2>Most capable, not just lowest price.</h2>
+        <div>
+          <p>For decades, price has been the deciding factor for jobs, not capability. Our approach is proactive and collaborative.</p>
+          <p>We ask to work with your engineer and design team from the start of a job to deliver a code-compliant, value-engineered electrical system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark" id="family">
+      <div class="wrap">
+        <div class="sh">
+          <div><span class="kicker">Family of companies</span><h2>One of four family-owned entities</h2></div>
+          <p>Staffing, supervision and training under one roof, so every job has the right people on it.</p>
+        </div>
+        <div class="fam__grid">
+          <div class="fam__c">
+            <h3>One Three Electric</h3>
+            <p>Licensed and insured electrical contracting across NYC, New Jersey, the Hudson Valley and Florida.</p>
+            <ul><li>Electrical &amp; fire alarm</li><li>Low voltage, voice/data, AV</li><li>Security</li><li>UL-listed prefabrication</li></ul>
+            <a class="more" href="#contact">Request a bid →</a>
+          </div>
+          <div class="fam__c">
+            <h3>One Three Agency</h3>
+            <p>Effective management and site supervision, referring exceptionally proficient:</p>
+            <ul><li>Estimators</li><li>Project managers</li><li>Superintendents</li><li>General foremen &amp; foremen</li></ul>
+            <a class="more" href="https://www.onethreeagency.com/" target="_blank" rel="noopener noreferrer">Visit One Three Agency →</a>
+          </div>
+          <div class="fam__c">
+            <div class="fam__img"><img src="assets/training.jpg" alt="Electrical apprentices practicing wiring in a training lab" width="1800" height="1350" loading="lazy"></div>
+            <h3>Electrical Training Academy</h3>
+            <p>A team-building training program built exclusively for electricians.</p>
+            <ul><li>Graduates earn OSHA 30 &amp; SST 10</li><li>All indentured apprenticeship hours (classroom + OJT)</li></ul>
+            <a class="more" href="https://www.etabootcamp.com/" target="_blank" rel="noopener noreferrer">Visit the Academy →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment portal -->
+    <section class="pay" id="pay">
+      <div class="wrap pay__grid">
+        <div>
+          <span class="kicker">Client portal</span>
+          <h2>Pay an invoice online.</h2>
+          <p>Enter your invoice number and amount to pay securely by card or ACH bank transfer. You'll get an emailed receipt right away.</p>
+          <ul class="pay__points">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Bank-level encryption, processed by Stripe</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18M5 10V20h14V10M12 3 3 8h18z"/></svg>ACH has no processing fee, ideal for large progress payments</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 4v16"/></svg>Deposits, progress billing and service calls</li>
+          </ul>
+        </div>
+        <div class="card" id="payCard">
+          <div class="card__h"><b>Secure Payment</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Demo checkout</span></div>
+          <form id="payForm" novalidate>
+            <div class="fld"><label for="p-inv">Invoice #</label><input id="p-inv" placeholder="OTE-10482" required></div>
+            <div class="fld"><label for="p-amt">Amount</label><div class="amt"><input id="p-amt" inputmode="decimal" placeholder="0.00" required></div></div>
+            <div class="fld fld--full"><label for="p-co">Company / name</label><input id="p-co" placeholder="ABC General Contracting" autocomplete="organization" required></div>
+            <div class="fld fld--full"><label for="p-em">Email for receipt</label><input id="p-em" type="email" placeholder="ap@company.com" autocomplete="email" required></div>
+            <div class="seg" role="radiogroup" aria-label="Payment method">
+              <label><input type="radio" name="method" value="card" checked>Card</label>
+              <label><input type="radio" name="method" value="ach">ACH bank transfer</label>
+            </div>
+            <div class="fld fld--full" id="cardFld"><label for="p-card">Card number</label><input id="p-card" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="cc-number"></div>
+            <div class="fee"><span id="feeLbl">Card processing (3%)</span><span id="feeAmt">$0.00</span></div>
+            <div class="fee" style="border:0;padding:0"><span>Total</span><b id="total">$0.00</b></div>
+            <p class="err" id="payErr" role="alert"></p>
+            <button class="btn btn--ink" type="submit">Pay securely</button>
+            <p class="card__note">Demo only. In production this hands off to Stripe Checkout.</p>
+          </form>
+          <div class="card__done" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+            <h3>Payment received</h3>
+            <p id="doneMsg">Thanks! A receipt is on its way.</p>
+            <button class="btn btn--steel" type="button" id="payAgain">Pay another invoice</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark ct" id="contact">
+      <div class="wrap ct__grid">
+        <div>
+          <span class="kicker">Contact us</span>
+          <h2>Submit a service inquiry.</h2>
+          <p>Tell us about your project and we'll follow up to discuss scope, schedule and bidding. Bringing us in early with your engineer and design team gets the best result.</p>
+        </div>
+        <form id="ctForm" novalidate>
+          <div class="fld"><label for="c-n">Name</label><input id="c-n" required autocomplete="name"></div>
+          <div class="fld"><label for="c-c">Company</label><input id="c-c" autocomplete="organization"></div>
+          <div class="fld"><label for="c-e">Email</label><input id="c-e" type="email" required autocomplete="email"></div>
+          <div class="fld"><label for="c-p">Phone</label><input id="c-p" type="tel" autocomplete="tel"></div>
+          <div class="fld fld--full"><label for="c-s">Service</label>
+            <select id="c-s"><option>Electrical</option><option>Fire alarm</option><option>Low voltage</option><option>Voice / Data</option><option>AV</option><option>Security</option><option>Prefabrication</option></select></div>
+          <div class="fld fld--full"><label for="c-m">Project details</label><textarea id="c-m" placeholder="Location, building type, schedule, drawings available…"></textarea></div>
+          <div class="ct__ok" id="ctOk" role="status">Thanks! In the live site this goes straight to the One Three Electric inbox.</div>
+          <button class="btn btn--steel" type="submit" style="grid-column:1/-1;justify-content:center">Send inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap ftr__in">
+      <span>Family Owned &amp; Operated · © 2026 One Three Electric Inc.</span>
+      <span>Sample site by <a href="https://palmweb.net">PalmWeb</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var f=document.getElementById('payForm'), card=document.getElementById('payCard'), amt=document.getElementById('p-amt');
+      var feeLbl=document.getElementById('feeLbl'), feeAmt=document.getElementById('feeAmt'), total=document.getElementById('total'), err=document.getElementById('payErr');
+      var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+      function calc(){
+        var a=parseFloat((amt.value||'').replace(/[^0-9.]/g,''))||0, ach=f.method.value==='ach', fee=ach?0:Math.round(a*3)/100;
+        feeLbl.textContent=ach?'ACH processing':'Card processing (3%)'; feeAmt.textContent=ach?'Free':money(fee); total.textContent=money(a+fee);
+        document.getElementById('cardFld').style.display=ach?'none':''; return a+fee;
+      }
+      f.addEventListener('input',calc); f.addEventListener('change',calc); calc();
+      f.addEventListener('submit',function(e){
+        e.preventDefault(); var t=calc();
+        var miss=['p-inv','p-co','p-em'].find(function(id){return !document.getElementById(id).value.trim()});
+        if(miss){err.textContent='Please fill in the invoice number, company and email.';err.classList.add('on');document.getElementById(miss).focus();return}
+        if(!t){err.textContent='Please enter the invoice amount.';err.classList.add('on');amt.focus();return}
+        err.classList.remove('on');
+        document.getElementById('doneMsg').textContent='Thanks! '+money(t)+' toward invoice '+document.getElementById('p-inv').value.trim()+' was received. A receipt is on its way to '+document.getElementById('p-em').value.trim()+'.';
+        card.classList.add('is-done');
+      });
+      document.getElementById('payAgain').addEventListener('click',function(){f.reset();calc();card.classList.remove('is-done')});
+      var c=document.getElementById('ctForm');
+      c.addEventListener('submit',function(e){e.preventDefault();if(!c.querySelector('#c-n').value||!c.querySelector('#c-e').value){c.querySelector(c.querySelector('#c-n').value?'#c-e':'#c-n').focus();return}document.getElementById('ctOk').classList.add('on');c.reset()});
+    })();
+  </script>
+</body>
+</html>
