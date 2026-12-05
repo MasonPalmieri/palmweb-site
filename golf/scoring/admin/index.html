@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | PalmWeb Live Scoring</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12372A">
+<link rel="stylesheet" href="../pw-scoring.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F6F7F4;color:#14201A;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:22px 16px 48px}
+.by{text-align:center;font-size:12px;color:#6B766F;padding:16px}
+.by a{color:inherit}
+body.tv main{max-width:none;padding:28px 40px}
+body.tv .by{display:none}
+</style>
+</head>
+<body>
+<main><div data-pw-scoring="admin"></div></main>
+<div class="by">Live scoring by <a href="https://palmweb.net/">PalmWeb Golf Outings</a></div>
+<script src="../qrcode.js" defer></script>
+<script src="../pw-scoring-admin.js" defer></script>
+<script src="../pw-scoring.js" defer></script>
+</body>
+</html>

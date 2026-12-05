@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live leaderboard | Sample: Blackstone Valley Pantry Golf Classic</title>
+<meta name="description" content="Live leaderboard demo for a charity golf outing.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2742">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QT7M15L12M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QT7M15L12M');</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=boska@500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/golf/scoring/pw-scoring.css">
+<link rel="stylesheet" href="../live.css">
+</head>
+<body>
+<div class="demo-bar">Live scoring demo from PalmWeb. Teams and scores are made up and reset every night. <a href="/#live-scoring">Add live scoring to your outing for $99 →</a></div>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="../">BV Pantry Classic</a>
+  <div class="links"><a href="../#schedule">Schedule</a><a href="../leaderboard/" class="on" aria-current="page">Leaderboard</a><a href="../score/">Enter scores</a><a href="../results/">Results</a><a href="../#register" class="reg">Register</a></div>
+</div></nav>
+<header class="phead"><div class="wrap">
+  <span class="kicker">Live from Ledgemere</span>
+  <h1>Leaderboard</h1>
+  <p>Scores update every few seconds as teams post them from the course. Tap any team for its hole-by-hole card.</p>
+</div></header>
+<main><div class="wrap layout">
+  <div><script>if(new URLSearchParams(location.search).get("tv")==="1")document.body.classList.add("tv")</script>
+  <div data-pw-scoring="leaderboard" data-switch="demo-scramble:Scramble,demo-bestball:Best Ball,demo-shamble:Shamble,demo-stroke:Stroke Play"></div></div>
+  <aside class="side">
+    <div class="card"><h3>Post a score yourself</h3><p>Open the phone scorecard, pick a demo team and save a hole. Then come back here and watch it move.</p><a class="btn btn-n" href="../score/">Enter scores</a></div>
+    <div class="card"><h3>Clubhouse TV</h3><p>A big-screen view that cycles through every flight, for the TV by the bar.</p><a class="btn btn-l" href="../leaderboard/?tv=1">Open TV mode</a></div>
+    <div class="card pitch"><h3>Want this for your outing?</h3><p>Live scoring is a $99 add-on to any PalmWeb outing site. We set up your teams, flights and format, and print a QR card for every cart.</p><a class="btn btn-k" href="/#live-scoring">See pricing</a></div>
+  </aside>
+</div></main>
+<footer><div class="wrap">
+  <span>Blackstone Valley Pantry Golf Classic · questions? classic@example.org</span>
+  <span>Sample site · Live scoring by <a href="/">PalmWeb Golf Outings</a></span>
+</div></footer>
+<script src="/golf/scoring/pw-scoring.js" defer></script>
+</body>
+</html>

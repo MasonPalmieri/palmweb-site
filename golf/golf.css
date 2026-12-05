@@ -121,6 +121,7 @@ section{padding:96px 0}
 .addon h4{font-family:var(--serif);font-size:22px;margin:6px 0 8px;color:var(--ink)}
 .addon p{font-size:15px;color:var(--ink-2);line-height:1.55}
 .addon .btn{margin-top:16px}
+.addon-demo{display:block;margin-top:12px;font-size:14px;font-weight:600;color:var(--green)}
 
 /* faq */
 .faq{max-width:820px}
