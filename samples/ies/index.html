@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IES — Studs, Threaded Rod &amp; HDPE Flange Bolting | Louisville, KY</title>
-<meta name="description" content="Industrial Equipment Supply &amp; Services: custom-cut studs, 12-ft threaded rod in stock and HDPE flange bolting packs, made to your spec in Louisville, Kentucky.">
+<title>IES — Fastener Manufacturing: Studs, Threaded Rod &amp; HDPE Flange Bolting | Louisville, KY</title>
+<meta name="description" content="Industrial Equipment Supply &amp; Services is a Louisville fastener manufacturer: custom-cut studs, 12-ft threaded rod in stock and HDPE flange bolting packs, made to your spec in Louisville, Kentucky.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Industrial Equipment Supply &amp; Services — Sample redesign by PalmWeb">
 <meta property="og:image" content="https://palmweb.net/samples/ies/assets/hero.jpg">
@@ -97,6 +97,24 @@ nav.main .btn{padding:.6rem 1rem}
   .spec:nth-child(3){padding-left:0}
   .spec:nth-child(-n+2){border-bottom:1px solid var(--line)}
 }
+
+/* shift */
+.shift{padding:clamp(3.5rem,7vw,5.5rem) 0;border-bottom:1px solid var(--line)}
+.shift-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.mix{background:var(--card);border:2px solid var(--ink);padding:clamp(1.25rem,3vw,1.9rem);display:grid;gap:1.25rem}
+.mix-row{display:grid;grid-template-columns:3.4rem 1fr;gap:.9rem;align-items:center}
+.mix-k{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.08em}
+.bar{display:flex;height:54px;border:2px solid var(--ink)}
+.seg{display:flex;align-items:center;padding:0 .7rem;font-family:var(--mono);font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden}
+.seg--sup{background:var(--paper-2);color:var(--muted)}
+.seg--fab{background:var(--hv);color:#fff;border-left:2px solid var(--ink)}
+.seg i{font-style:normal}
+.mix-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font-family:var(--mono);font-size:.75rem;color:var(--muted);padding-top:.25rem;border-top:1px dashed var(--line-2)}
+.mix-legend span{display:inline-flex;align-items:center;gap:.45rem;padding-top:.75rem}
+.sw{display:inline-block;width:12px;height:12px;border:1px solid var(--ink)}
+.sw--fab{background:var(--hv)}.sw--sup{background:var(--paper-2)}
+@media (max-width:900px){.shift-grid{grid-template-columns:1fr}}
+@media (max-width:420px){.seg{font-size:.7rem;padding:0 .45rem}.seg--fab i{display:none}}
 
 /* services */
 .sec-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:end;margin-bottom:2.75rem}
@@ -244,6 +262,7 @@ footer a{color:#E9E5DA}
   </a>
   <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   <nav class="main" id="nav">
+    <a href="#story">About</a>
     <a href="#what">Studs &amp; Rod</a>
     <a href="#hdpe">HDPE Bolting</a>
     <a href="#charts">Stud Charts</a>
@@ -256,7 +275,7 @@ footer a{color:#E9E5DA}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="tag"><b>LOUISVILLE, KY</b> Studs · Threaded Rod · Flange Bolting</span>
+      <span class="tag"><b>FASTENER MANUFACTURING</b> Louisville, KY · Studs · Threaded Rod · HDPE Bolting</span>
       <h1>Studs cut to <em>your</em> spec. Not the catalog's.</h1>
       <p class="lede">We keep a deep stock of 12-foot threaded rod and cut it to the exact studs your job needs, in the grade and finish your spec calls for. We pack it by the joint and ship it from Louisville.</p>
       <div class="hero-ctas">
@@ -277,6 +296,23 @@ footer a{color:#E9E5DA}
     <div class="spec"><div class="k">Grades</div><div class="v">LCS · Zinc · B7 · SS</div></div>
     <div class="spec"><div class="k">Sourcing</div><div class="v">Domestic on request</div></div>
   </div></div>
+</section>
+
+<section class="shift" id="story">
+  <div class="wrap shift-grid">
+    <div>
+      <span class="tag"><b>OUR SHIFT</b> From supply house to fastener shop</span>
+      <h2 style="margin-top:.75rem">We started out selling supplies. Now we make fasteners.</h2>
+      <p class="lede" style="margin-top:1.1rem">When IES started, about 90% of our business was industrial supply, and 10% was making fasteners. Today, nearly two-thirds of what we do is fastener manufacturing, and that's where we're growing. We're the same Louisville team you can reach on the phone, now focused on building studs to your spec.</p>
+    </div>
+    <div class="mix" role="img" aria-label="Business mix: then 90 percent supply and 10 percent fastener manufacturing; now 35 percent supply and 65 percent fastener manufacturing">
+      <div class="mix-row"><span class="mix-k">THEN</span>
+        <div class="bar"><span class="seg seg--sup" style="width:90%">Supply 90%</span><span class="seg seg--fab" style="width:10%"><i>10%</i></span></div></div>
+      <div class="mix-row"><span class="mix-k">NOW</span>
+        <div class="bar"><span class="seg seg--sup" style="width:35%">Supply 35%</span><span class="seg seg--fab" style="width:65%">Fasteners 65%</span></div></div>
+      <div class="mix-legend"><span><b class="sw sw--fab"></b>Fastener manufacturing</span><span><b class="sw sw--sup"></b>Industrial supply</span></div>
+    </div>
+  </div>
 </section>
 
 <section id="what">
@@ -306,8 +342,8 @@ footer a{color:#E9E5DA}
       </article>
     </div>
     <div class="also">
-      <p><strong>Need something besides studs?</strong> Through our national supplier network, we can source industrial products from A to Z for electrical, HVAC, plumbing and build-out. One call covers it.</p>
-      <a class="btn btn--ink" href="#quote">Ask about a product</a>
+      <p><strong>Still need supply items?</strong> We started as an industrial supply house, and we still source products for our customers on request. It's just not our focus anymore.</p>
+      <a class="btn btn--ghost" href="#quote">Ask about a product</a>
     </div>
   </div>
 </section>
@@ -456,7 +492,7 @@ footer a{color:#E9E5DA}
     <figure><img src="assets/studs.jpg" alt="Custom cut B7, zinc-plated and stainless studs with heavy hex nuts on a workbench" width="1448" height="1086" loading="lazy"></figure>
     <div>
       <span class="tag"><b>06</b> Why IES</span>
-      <h2 style="margin-top:.75rem">A stud shop that answers the phone.</h2>
+      <h2 style="margin-top:.75rem">A fastener shop that answers the phone.</h2>
       <div class="points">
         <div><span class="n">01</span><div><h3>Rod in the building</h3><p>We cut from 12-foot stock we already have, so you're not waiting on a mill run.</p></div></div>
         <div><span class="n">02</span><div><h3>Made to your spec</h3><p>Any diameter, length, grade or finish, from a single joint to a full project.</p></div></div>
