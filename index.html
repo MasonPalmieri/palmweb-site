@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PalmWeb — Websites, Automation & Consulting for Local Businesses</title>
+<title>PalmWeb | Custom Websites for Local Businesses</title>
 <script>if(/^#(live-scoring|shop|fees|how|studio)$/.test(location.hash))location.replace("/golf/"+location.hash)</script>
-<meta name="description" content="PalmWeb builds hand-coded custom websites, practical automation, and internal tools for locally owned businesses. Fast, distinctive, and built to convert.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="PalmWeb designs and builds custom websites for local businesses. Made from scratch, easy to use on a phone, and priced up front.">
+<meta name="theme-color" content="#0A6B4F">
 <link rel="canonical" href="https://palmweb.net/">
 
 <!-- Open Graph / Facebook / iMessage -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PalmWeb">
 <meta property="og:url" content="https://palmweb.net/">
-<meta property="og:title" content="PalmWeb — Websites, Automation & Consulting for Local Businesses">
-<meta property="og:description" content="Custom hand-coded websites that don't look like everyone else's. Starter sites from $400, business sites from $1,200.">
-<meta property="og:image" content="https://palmweb.net/assets/og-social.jpg">
-<meta property="og:image:secure_url" content="https://palmweb.net/assets/og-social.jpg">
+<meta property="og:title" content="PalmWeb | Custom Websites for Local Businesses">
+<meta property="og:description" content="Custom websites for local businesses. Starter sites from $400, business sites from $1,200.">
+<meta property="og:image" content="https://palmweb.net/assets/og-palmweb.jpg">
+<meta property="og:image:secure_url" content="https://palmweb.net/assets/og-palmweb.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PalmWeb — Websites, Automation & Consulting for Local Businesses">
+<meta property="og:image:alt" content="PalmWeb | Custom Websites for Local Businesses">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PalmWeb — Websites, Automation & Consulting">
-<meta name="twitter:description" content="Custom hand-coded websites for local businesses. Starter sites from $400.">
-<meta name="twitter:image" content="https://palmweb.net/assets/og-social.jpg">
+<meta name="twitter:title" content="PalmWeb | Custom Websites for Local Businesses">
+<meta name="twitter:description" content="Custom websites for local businesses. Starter sites from $400.">
+<meta name="twitter:image" content="https://palmweb.net/assets/og-palmweb.jpg">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QT7M15L12M"></script>
@@ -36,1170 +36,182 @@
   gtag('config', 'G-QT7M15L12M');
 </script>
 
-<!-- Fonts -->
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=general-sans@300,400,500,600,700&f[]=jetbrains-mono@400,500&display=swap" rel="stylesheet">
-
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="/assets/palm-mark.png">
 <style>
-/* ============================================
-   DESIGN TOKENS
-   ============================================ */
-:root, [data-theme="light"] {
-  --font-display: 'Cabinet Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+@font-face { font-family:'Figtree'; src:url('/assets/fonts/figtree.woff2') format('woff2'); font-weight:400 800; font-style:normal; font-display:swap; }
+:root {
+  color-scheme: light;
+  --font: 'Figtree', -apple-system, 'Segoe UI', sans-serif;
+  --bg:#FFFFFF; --tint:#EFF6F2; --ink:#15323A; --text:#3E555C; --line:#D5E2DC;
+  --green:#0A6B4F; --green-dark:#07543E; --deep:#0E3B43;
+  --max:1180px; --gutter:clamp(20px,4vw,48px);
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:84px; -webkit-text-size-adjust:100%; }
+body { font-family:var(--font); font-size:18px; line-height:1.6; color:var(--text); background:var(--bg); }
+img,svg { display:block; max-width:100%; height:auto; }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+input,textarea { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid #2A86C8; outline-offset:3px; border-radius:6px; }
+h1,h2,h3 { color:var(--ink); font-weight:700; line-height:1.2; letter-spacing:-0.01em; text-wrap:balance; }
 
-  /* Warm off-white palette — modern editorial */
-  --bg: #FAFAF8;
-  --bg-elev: #FFFFFF;
-  --bg-alt: #F2F1EC;
-  --bg-inset: #EBE9E1;
+.container { max-width:var(--max); margin:0 auto; padding:0 var(--gutter); }
+.section { padding:clamp(64px,8vw,104px) 0; }
+.section--tight { padding:clamp(52px,6vw,80px) 0; }
+.section--alt { background:var(--tint); }
+.section-head { max-width:700px; margin-bottom:48px; }
+.section-head.center { margin-left:auto; margin-right:auto; text-align:center; }
+.section-title { font-size:clamp(30px,1.5rem + 1.4vw,42px); margin-bottom:14px; }
+.section-desc { font-size:19px; }
+.center { text-align:center; }
 
-  --ink: #0A0A0A;
-  --ink-2: #1A1917;
-  --ink-3: #4A4844;
-  --ink-4: #78756E;
-  --ink-5: #A8A49B;
+.btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 24px; font-size:17px; font-weight:600; line-height:1.3; border-radius:10px; border:2px solid transparent; transition:background .15s,border-color .15s; }
+.btn-lg { padding:15px 28px; font-size:18px; }
+.btn-sm { padding:10px 18px; font-size:16px; }
+.btn-primary { background:var(--green); color:#fff; }
+.btn-primary:hover { background:var(--green-dark); }
+.btn-outline { border-color:var(--green); color:var(--green); background:#fff; }
+.btn-outline:hover { background:var(--tint); }
+.btn-ghost { color:var(--text); }
 
-  --line: rgba(10,10,10,0.08);
-  --line-2: rgba(10,10,10,0.14);
-  --line-3: rgba(10,10,10,0.24);
-
-  --accent: #0F5FB4;
-  --accent-hover: #0A4F97;
-  --accent-soft: rgba(15,95,180,0.08);
-
-  --dark: #0A0908;
-  --dark-elev: #16140F;
-
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
-  --radius-full: 999px;
-
-  --shadow-xs: 0 1px 2px rgba(10,10,10,0.04);
-  --shadow-sm: 0 2px 6px rgba(10,10,10,0.05), 0 1px 2px rgba(10,10,10,0.04);
-  --shadow-md: 0 8px 24px rgba(10,10,10,0.08), 0 2px 6px rgba(10,10,10,0.04);
-  --shadow-lg: 0 24px 64px rgba(10,10,10,0.12), 0 8px 20px rgba(10,10,10,0.06);
-
-  /* Fluid type scale */
-  --text-xs: 12px;
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-md: 18px;
-  --text-lg: clamp(20px, 1.1rem + 0.4vw, 22px);
-  --text-xl: clamp(24px, 1.2rem + 0.9vw, 30px);
-  --text-2xl: clamp(32px, 1.4rem + 1.8vw, 44px);
-  --text-3xl: clamp(44px, 1.6rem + 3.2vw, 68px);
-  --text-4xl: clamp(56px, 1.8rem + 5.5vw, 108px);
-
-  /* Spacing scale */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
-  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
-  --s-12: 48px; --s-14: 56px; --s-16: 64px; --s-20: 80px;
-  --s-24: 96px; --s-32: 128px;
-
-  --max: 1240px;
-  --gutter: clamp(20px, 4vw, 48px);
-  --ease: cubic-bezier(0.2, 0.9, 0.2, 1);
+.header { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line); }
+.nav { max-width:var(--max); margin:0 auto; padding:12px var(--gutter); display:flex; align-items:center; gap:28px; }
+.brand { display:inline-flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; font-size:23px; }
+.brand img { width:auto; height:44px; }
+.nav-links { display:flex; gap:26px; margin-left:auto; }
+.nav-links a { font-size:17px; font-weight:500; color:var(--ink); white-space:nowrap; }
+.nav-links a:hover { color:var(--green); text-decoration:underline; text-underline-offset:5px; }
+.mobile-menu-btn { display:none; width:44px; height:44px; place-items:center; color:var(--ink); margin-left:auto; }
+.mobile-menu { display:none; flex-direction:column; padding:8px var(--gutter) 18px; border-top:1px solid var(--line); background:#fff; }
+.mobile-menu a { padding:11px 0; color:var(--ink); font-weight:500; }
+.mobile-menu.open { display:flex; }
+@media (max-width:960px) {
+  .nav-links,.nav-actions .btn { display:none; }
+  .nav-actions { margin-left:auto; }
+  .mobile-menu-btn { display:grid; }
 }
 
-[data-theme="dark"] {
-  --bg: #0A0908;
-  --bg-elev: #12100E;
-  --bg-alt: #16140F;
-  --bg-inset: #1E1B16;
+.hero { background:var(--tint); padding:clamp(48px,6vw,84px) 0 clamp(52px,6vw,80px); }
+.hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(36px,5vw,64px); align-items:center; }
+.hero-title { font-size:clamp(38px,1.6rem + 2.9vw,60px); font-weight:800; line-height:1.1; margin-bottom:20px; }
+.hero-lede { font-size:clamp(18px,1rem + .4vw,21px); margin-bottom:30px; max-width:34em; }
+.hero-ctas { display:flex; flex-wrap:wrap; gap:12px; }
+.hero-note { margin-top:18px; font-size:16px; }
+.hero-shots { position:relative; padding:0 0 17% 0; }
+.hero-shots img { border-radius:12px; border:1px solid var(--line); box-shadow:0 12px 32px rgba(14,59,67,.16); }
+.hero-shots img:first-child { width:88%; }
+.hero-shots img:last-child { position:absolute; right:0; bottom:0; width:56%; border:5px solid #fff; }
+.hero-principles { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:clamp(44px,5vw,68px); padding-top:30px; border-top:1px solid #C8DAD1; }
+.principle-title { font-size:20px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+.principle-desc { font-size:17px; line-height:1.5; }
+@media (max-width:860px) { .hero-grid { grid-template-columns:1fr; } }
+@media (max-width:700px) { .hero-principles { grid-template-columns:1fr; gap:20px; } }
 
-  --ink: #F5F3EE;
-  --ink-2: #E8E5DE;
-  --ink-3: #A8A49B;
-  --ink-4: #78756E;
-  --ink-5: #4A4844;
-
-  --line: rgba(245,243,238,0.08);
-  --line-2: rgba(245,243,238,0.14);
-  --line-3: rgba(245,243,238,0.24);
-
-  --accent: #4D9BE8;
-  --accent-hover: #7BB4EE;
-  --accent-soft: rgba(77,155,232,0.14);
-
-  --shadow-sm: 0 2px 6px rgba(0,0,0,0.4);
-  --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
-  --shadow-lg: 0 24px 64px rgba(0,0,0,0.6);
-}
-
-/* ============================================
-   RESET
-   ============================================ */
-*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--ink);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  font-feature-settings: 'ss01' on, 'ss02' on;
-}
-img,svg { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-input,textarea,select { font: inherit; color: inherit; }
-
-::selection { background: var(--ink); color: var(--bg); }
-
-/* ============================================
-   TYPOGRAPHY
-   ============================================ */
-.display {
-  font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.028em;
-  line-height: 0.98;
-}
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-3);
+.work-list { display:flex; flex-direction:column; gap:clamp(52px,6vw,84px); }
+.case { display:grid; grid-template-columns:5fr 6fr; gap:clamp(28px,5vw,68px); align-items:center; }
+.case--reverse { grid-template-columns:6fr 5fr; }
+.case--reverse .case-media { order:-1; }
+.case-media { display:block; aspect-ratio:16/10; border-radius:12px; overflow:hidden; border:1px solid var(--line); box-shadow:0 6px 20px rgba(14,59,67,.10); }
+.case-media img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.case-title { font-size:clamp(25px,1.3rem + .8vw,32px); margin-bottom:6px; }
+.case-index { color:var(--green); font-weight:600; font-size:17px; margin-bottom:14px; }
+.case-desc { margin-bottom:22px; max-width:34em; }
+.case-meta { display:flex; flex-wrap:wrap; gap:12px; }
+@media (max-width:860px) {
+  .case,.case--reverse { grid-template-columns:1fr; }
+  .case--reverse .case-media { order:0; }
 }
 
-/* ============================================
-   LAYOUT
-   ============================================ */
-.container {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-.section {
-  padding: clamp(80px, 10vw, 140px) 0;
-  position: relative;
-}
-.section--tight { padding: clamp(56px, 7vw, 96px) 0; }
-.section--alt { background: var(--bg-alt); }
-.section--dark {
-  background: var(--dark);
-  color: #F5F3EE;
-}
-.section-head {
-  max-width: 780px;
-  margin-bottom: var(--s-16);
-}
-.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
-.section-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-3);
-  margin-bottom: var(--s-4);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-}
-.section-eyebrow::before {
-  content: '';
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.section-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-2xl);
-  letter-spacing: -0.022em;
-  line-height: 1.02;
-  color: var(--ink);
-  margin-bottom: var(--s-5);
-}
-.section-desc {
-  font-size: var(--text-md);
-  line-height: 1.55;
-  color: var(--ink-3);
-  max-width: 62ch;
-}
-.section-head.center .section-desc { margin-left: auto; margin-right: auto; }
+.samples-toggle { display:inline-flex; align-items:center; gap:10px; padding:13px 24px; font-size:17px; font-weight:600; color:var(--green); background:#fff; border:2px solid var(--green); border-radius:10px; }
+.samples-toggle .chev { width:18px; height:18px; transition:transform .2s; }
+.samples-toggle.open .chev { transform:rotate(180deg); }
+.samples-collapse { display:none; }
+.samples-collapse.open { display:block; }
+.samples-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:24px; margin-top:40px; }
+.sample-card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.sample-preview { aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--line); }
+.sample-preview img { width:100%; height:100%; object-fit:cover; }
+.sample-info { padding:22px; }
+.sample-type { font-size:16px; font-weight:600; color:var(--green); }
+.sample-info h3 { font-size:21px; margin-bottom:8px; }
+.sample-info p { font-size:17px; line-height:1.5; margin-bottom:16px; }
 
-/* ============================================
-   BUTTONS
-   ============================================ */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 20px;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  border-radius: var(--radius-full);
-  transition: all 180ms var(--ease);
-  cursor: pointer;
-  white-space: nowrap;
-  border: 1px solid transparent;
-}
-.btn svg { width: 14px; height: 14px; }
-.btn-lg { padding: 15px 28px; font-size: 15px; }
-.btn-sm { padding: 8px 14px; font-size: 13px; }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.pricing-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:30px; display:flex; flex-direction:column; }
+.pricing-card.featured { border:2px solid var(--green); }
+.pricing-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; min-height:32px; }
+.pricing-tier { font-size:21px; font-weight:700; color:var(--ink); }
+.pricing-badge { background:var(--tint); color:var(--green); padding:4px 12px; border-radius:8px; font-size:15px; font-weight:600; }
+.pricing-price { font-size:42px; font-weight:800; line-height:1.15; color:var(--ink); }
+.pricing-price .note { display:block; font-size:16px; font-weight:400; color:var(--text); min-height:1.6em; line-height:1.6; }
+.pricing-desc { font-size:17px; line-height:1.5; margin:12px 0 20px; }
+.pricing-features { list-style:none; border-top:1px solid var(--line); padding-top:20px; margin-bottom:28px; display:flex; flex-direction:column; gap:11px; flex-grow:1; }
+.pricing-features li { font-size:17px; line-height:1.45; color:var(--ink); padding-left:30px; background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A6B4F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") 0 3px/18px no-repeat; }
+.pricing-note { text-align:center; margin:32px auto 0; font-size:17px; max-width:44em; }
+@media (max-width:920px) { .pricing-grid { grid-template-columns:1fr; max-width:560px; margin:0 auto; } }
 
-.btn-primary {
-  background: var(--ink);
-  color: var(--bg);
-}
-.btn-primary:hover {
-  background: var(--ink-2);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-md);
-}
+.process-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:32px; }
+.process-num { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:var(--green); color:#fff; font-weight:700; font-size:19px; margin-bottom:16px; }
+.process-step h3 { font-size:21px; margin-bottom:8px; }
+.process-step p { font-size:17px; line-height:1.55; }
+@media (max-width:920px) { .process-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:560px) { .process-grid { grid-template-columns:1fr; gap:28px; } }
 
-.btn-outline {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line-3);
-}
-.btn-outline:hover {
-  border-color: var(--ink);
-  background: var(--bg-elev);
-}
+.faq-list { max-width:800px; margin:0 auto; border-top:1px solid var(--line); }
+.faq-item { border-bottom:1px solid var(--line); }
+.faq-question { width:100%; padding:21px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; text-align:left; font-size:20px; font-weight:600; line-height:1.35; color:var(--ink); }
+.faq-question:hover { color:var(--green); }
+.faq-question svg { width:24px; height:24px; color:var(--green); flex-shrink:0; transition:transform .2s; }
+.faq-item.open .faq-question svg { transform:rotate(45deg); }
+.faq-answer { max-height:0; overflow:hidden; visibility:hidden; transition:max-height .25s,visibility .25s; }
+.faq-item.open .faq-answer { visibility:visible; }
+.faq-answer-inner { padding:0 40px 24px 0; }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--ink-3);
-}
-.btn-ghost:hover { color: var(--ink); }
+.about-grid { display:grid; grid-template-columns:5fr 4fr; gap:56px; align-items:center; }
+.about-body p { margin-bottom:14px; max-width:36em; }
+.about-card { padding:30px; border-radius:14px; background:#fff; border:1px solid var(--line); }
+.about-name { font-size:23px; font-weight:700; color:var(--ink); line-height:1.3; }
+.about-role { font-size:17px; color:var(--green); font-weight:600; margin-bottom:12px; }
+.about-bio { font-size:17px; margin-bottom:20px; }
+.about-links { display:flex; gap:10px; flex-wrap:wrap; }
+@media (max-width:860px) { .about-grid { grid-template-columns:1fr; gap:32px; } }
 
-.btn-accent {
-  background: var(--accent);
-  color: #fff;
-}
-.btn-accent:hover {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
-}
+.cta { background:var(--deep); color:#DCEAE6; padding:clamp(60px,8vw,96px) 0; text-align:center; }
+.cta-title { color:#fff; font-size:clamp(32px,1.5rem + 1.8vw,46px); margin-bottom:14px; }
+.cta-desc { font-size:19px; max-width:34em; margin:0 auto 30px; }
+.cta-buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.cta .btn-primary { background:#fff; color:var(--deep); }
+.cta .btn-primary:hover { background:var(--tint); }
+.cta .btn-outline { background:transparent; border-color:#8FB3AD; color:#fff; }
+.cta .btn-outline:hover { border-color:#fff; }
 
-/* Arrow micro-interaction */
-.btn .arrow-r {
-  display: inline-block;
-  transition: transform 240ms var(--ease);
-}
-.btn:hover .arrow-r { transform: translateX(3px); }
+.footer { background:#fff; padding:52px 0 32px; font-size:17px; }
+.footer-inner { display:grid; grid-template-columns:2fr 3fr; gap:40px; padding-bottom:36px; }
+.footer-brand .brand { margin-bottom:12px; }
+.footer-tagline { max-width:24em; }
+.footer-cols { display:grid; grid-template-columns:repeat(3,auto); gap:32px; justify-content:space-between; }
+.footer-col-title { font-weight:700; color:var(--ink); margin-bottom:8px; }
+.footer-col a { display:block; padding:4px 0; }
+.footer-col a:hover { color:var(--green); text-decoration:underline; }
+.footer-bottom { border-top:1px solid var(--line); padding-top:22px; font-size:16px; }
+@media (max-width:860px) { .footer-inner { grid-template-columns:1fr; } }
+@media (max-width:560px) { .footer-cols { grid-template-columns:1fr; gap:24px; } }
 
-/* ============================================
-   HEADER / NAV
-   ============================================ */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 200ms var(--ease);
-}
-.header.scrolled {
-  border-bottom-color: var(--line);
-}
-.nav {
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 14px var(--gutter);
-  display: flex;
-  align-items: center;
-  gap: var(--s-8);
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-3);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-size: 20px;
-}
-.brand-mark {
-  width: 30px; height: 30px;
-  display: grid; place-items: center;
-  background: var(--ink);
-  color: var(--bg);
-  border-radius: 8px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
-  letter-spacing: -0.03em;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: var(--s-6);
-  margin-left: auto;
-}
-.nav-links a {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-3);
-  transition: color 160ms var(--ease);
-  position: relative;
-}
-.nav-links a:hover { color: var(--ink); }
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--s-2);
-}
-.theme-toggle {
-  width: 36px; height: 36px;
-  display: grid; place-items: center;
-  border-radius: var(--radius-full);
-  color: var(--ink-3);
-  transition: background 160ms var(--ease), color 160ms var(--ease);
-}
-.theme-toggle:hover { background: var(--bg-alt); color: var(--ink); }
-.mobile-menu-btn {
-  display: none;
-  width: 36px; height: 36px;
-  border-radius: var(--radius-full);
-  color: var(--ink);
-  place-items: center;
-}
-.mobile-menu {
-  display: none;
-  border-top: 1px solid var(--line);
-  padding: var(--s-4) var(--gutter);
-  flex-direction: column;
-  gap: var(--s-3);
-  background: var(--bg);
-}
-.mobile-menu a { padding: 10px 0; color: var(--ink); font-weight: 500; }
-.mobile-menu.open { display: flex; }
+.modal { position:fixed; inset:0; background:rgba(14,59,67,.6); z-index:100; display:none; padding:20px; overflow:auto; }
+.modal.show { display:flex; }
+.modal-card { background:#fff; border-radius:16px; padding:clamp(24px,5vw,36px); max-width:540px; width:100%; margin:auto; }
+.modal-card h2 { font-size:30px; margin-bottom:6px; }
+.modal-desc { margin-bottom:24px; }
+.form-group { margin-bottom:18px; }
+.form-label { display:block; font-size:17px; font-weight:600; color:var(--ink); margin-bottom:6px; }
+.form-input { width:100%; padding:12px 14px; background:#fff; border:1px solid #7F979B; border-radius:8px; font-size:17px; color:var(--ink); }
+.form-input::placeholder { color:#5F757B; }
+.form-textarea { min-height:120px; resize:vertical; }
+.modal-actions { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; }
 
-@media (max-width: 820px) {
-  .nav-links { display: none; }
-  .mobile-menu-btn { display: grid; }
-  .nav-actions .btn { display: none; }
-  .nav-actions { margin-left: auto; }
-}
-
-/* ============================================
-   HERO
-   ============================================ */
-.hero {
-  padding: clamp(80px, 12vw, 160px) 0 clamp(80px, 10vw, 140px);
-  position: relative;
-  overflow: hidden;
-}
-.hero::before {
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(1000px 500px at 15% 0%, rgba(15,95,180,0.06), transparent 65%),
-    radial-gradient(700px 400px at 90% 20%, rgba(232,167,60,0.05), transparent 65%);
-  pointer-events: none;
-  z-index: 0;
-}
-.hero-inner {
-  position: relative;
-  z-index: 1;
-}
-.hero-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 10px;
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-full);
-  background: var(--bg-elev);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--ink-2);
-  margin-bottom: var(--s-8);
-}
-.hero-status .dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: #22C55E;
-  position: relative;
-}
-.hero-status .dot::after {
-  content: '';
-  position: absolute; inset: -4px;
-  border-radius: 50%;
-  background: rgba(34,197,94,0.28);
-  animation: pulse 2s var(--ease) infinite;
-}
-@keyframes pulse {
-  0% { transform: scale(0.7); opacity: 0.9; }
-  100% { transform: scale(2.4); opacity: 0; }
-}
-
-.hero-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-4xl);
-  line-height: 0.95;
-  letter-spacing: -0.038em;
-  color: var(--ink);
-  max-width: 15ch;
-  margin-bottom: var(--s-8);
-}
-.hero-title em {
-  font-style: normal;
-  font-family: 'Cabinet Grotesk', serif;
-  color: var(--ink-3);
-  font-weight: 400;
-}
-.hero-lede {
-  font-size: clamp(17px, 1rem + 0.4vw, 21px);
-  line-height: 1.5;
-  color: var(--ink-3);
-  max-width: 56ch;
-  margin-bottom: var(--s-10);
-}
-
-.hero-ctas {
-  display: flex;
-  gap: var(--s-3);
-  flex-wrap: wrap;
-  margin-bottom: var(--s-16);
-}
-
-.hero-marquee {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: var(--s-6) 0;
-  margin-top: var(--s-8);
-}
-.hero-principles {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s-8);
-}
-.principle {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--s-3);
-}
-.principle-icon {
-  width: 36px; height: 36px;
-  display: grid; place-items: center;
-  border-radius: var(--radius-sm);
-  background: var(--bg-alt);
-  color: var(--ink);
-  flex-shrink: 0;
-}
-.principle-icon svg { width: 18px; height: 18px; }
-.principle-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 2px;
-  letter-spacing: -0.005em;
-}
-.principle-desc {
-  font-size: 13px;
-  color: var(--ink-3);
-  line-height: 1.45;
-}
-@media (max-width: 760px) {
-  .hero-principles { grid-template-columns: 1fr; gap: var(--s-4); }
-}
-
-/* ============================================
-   FEATURED WORK — Case-study rows
-   ============================================ */
-.work-list {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(60px, 8vw, 120px);
-}
-.case {
-  display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: clamp(32px, 5vw, 80px);
-  align-items: center;
-}
-.case--reverse { grid-template-columns: 6fr 5fr; }
-.case--reverse .case-media { order: -1; }
-@media (max-width: 900px) {
-  .case, .case--reverse { grid-template-columns: 1fr; }
-  .case--reverse .case-media { order: 0; }
-}
-
-.case-media {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--bg-alt);
-  aspect-ratio: 16 / 10;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--line);
-  transition: transform 400ms var(--ease), box-shadow 400ms var(--ease);
-}
-.case-media:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-.case-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-.case-media a { display: block; height: 100%; }
-
-.case-body { padding: var(--s-2) 0; }
-.case-index {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-4);
-  letter-spacing: 0.08em;
-  margin-bottom: var(--s-3);
-}
-.case-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-xl);
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  color: var(--ink);
-  margin-bottom: var(--s-4);
-}
-.case-desc {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--ink-3);
-  margin-bottom: var(--s-5);
-  max-width: 52ch;
-}
-.case-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: var(--s-6);
-}
-.case-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 5px 10px;
-  border-radius: var(--radius-full);
-  background: var(--bg-alt);
-  color: var(--ink-3);
-  letter-spacing: 0.02em;
-  border: 1px solid var(--line);
-}
-.case-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-}
-.case-url {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--ink-4);
-}
-
-/* ============================================
-   PORTFOLIO SAMPLES
-   ============================================ */
-.samples-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 auto;
-  padding: 12px 20px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--line-2);
-  background: var(--bg-elev);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink);
-  transition: all 180ms var(--ease);
-}
-.samples-toggle:hover { border-color: var(--ink); }
-.samples-toggle .chev {
-  width: 14px; height: 14px;
-  transition: transform 240ms var(--ease);
-}
-.samples-toggle.open .chev { transform: rotate(180deg); }
-.samples-collapse {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 500ms var(--ease);
-}
-.samples-collapse.open { max-height: 4000px; }
-
-.samples-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--s-6);
-  margin-top: var(--s-10);
-}
-.sample-card {
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  transition: transform 240ms var(--ease), box-shadow 240ms var(--ease), border-color 240ms var(--ease);
-}
-.sample-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--line-2);
-}
-.sample-preview {
-  aspect-ratio: 16/10;
-  overflow: hidden;
-  background: var(--bg-alt);
-  border-bottom: 1px solid var(--line);
-}
-.sample-preview img { width: 100%; height: 100%; object-fit: cover; }
-.sample-info { padding: var(--s-6); }
-.sample-type {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  margin-bottom: var(--s-2);
-}
-.sample-info h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 20px;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin-bottom: var(--s-3);
-}
-.sample-info p {
-  font-size: 14px;
-  color: var(--ink-3);
-  line-height: 1.55;
-  margin-bottom: var(--s-4);
-}
-
-/* ============================================
-   PRICING
-   ============================================ */
-.pricing-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s-4);
-  margin-top: var(--s-12);
-}
-.pricing-card {
-  background: var(--bg-elev);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-lg);
-  padding: var(--s-8);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  transition: transform 240ms var(--ease), border-color 240ms var(--ease);
-}
-.pricing-card:hover {
-  transform: translateY(-2px);
-}
-.pricing-card.featured {
-  border-color: var(--ink);
-  box-shadow: var(--shadow-md);
-}
-.pricing-badge {
-  position: absolute;
-  top: -12px; left: var(--s-8);
-  background: var(--ink);
-  color: var(--bg);
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.pricing-tier {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: var(--s-3);
-}
-.pricing-price {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 48px;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  margin-bottom: var(--s-2);
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-.pricing-price .note {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--ink-4);
-  letter-spacing: 0;
-}
-.pricing-desc {
-  font-size: 14px;
-  color: var(--ink-3);
-  line-height: 1.5;
-  margin-bottom: var(--s-6);
-}
-.pricing-features {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--s-8);
-  border-top: 1px solid var(--line);
-  padding-top: var(--s-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  flex-grow: 1;
-}
-.pricing-features li {
-  font-size: 14px;
-  color: var(--ink-2);
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  line-height: 1.5;
-}
-.pricing-features li::before {
-  content: '';
-  width: 16px; height: 16px;
-  flex-shrink: 0;
-  margin-top: 3px;
-  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0A0A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
-}
-[data-theme="dark"] .pricing-features li::before {
-  background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5F3EE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
-}
-.pricing-note {
-  text-align: center;
-  margin-top: var(--s-10);
-  font-size: 14px;
-  color: var(--ink-4);
-  max-width: 62ch;
-  margin-left: auto; margin-right: auto;
-  line-height: 1.55;
-}
-@media (max-width: 900px) {
-  .pricing-grid { grid-template-columns: 1fr; }
-}
-
-/* ============================================
-   PROCESS
-   ============================================ */
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--s-4);
-  counter-reset: step;
-}
-.process-step {
-  padding: var(--s-6);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: var(--bg-elev);
-  position: relative;
-  transition: border-color 240ms var(--ease);
-}
-.process-step:hover { border-color: var(--line-3); }
-.process-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ink-4);
-  letter-spacing: 0.1em;
-  margin-bottom: var(--s-6);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.process-num::before {
-  content: '';
-  display: inline-block;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.process-step h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 18px;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin-bottom: var(--s-2);
-}
-.process-step p {
-  font-size: 14px;
-  color: var(--ink-3);
-  line-height: 1.55;
-}
-@media (max-width: 900px) {
-  .process-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-  .process-grid { grid-template-columns: 1fr; }
-}
-
-/* ============================================
-   FAQ
-   ============================================ */
-.faq-list {
-  max-width: 780px;
-  margin: var(--s-8) auto 0;
-  border-top: 1px solid var(--line);
-}
-.faq-item {
-  border-bottom: 1px solid var(--line);
-}
-.faq-question {
-  width: 100%;
-  padding: var(--s-6) 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-4);
-  text-align: left;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 18px;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  transition: color 160ms var(--ease);
-}
-.faq-question:hover { color: var(--accent); }
-.faq-question svg {
-  width: 20px; height: 20px;
-  color: var(--ink-3);
-  transition: transform 240ms var(--ease);
-  flex-shrink: 0;
-}
-.faq-item.open .faq-question svg { transform: rotate(45deg); color: var(--ink); }
-.faq-answer {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 380ms var(--ease);
-}
-.faq-answer-inner {
-  padding: 0 0 var(--s-6);
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--ink-3);
-  max-width: 66ch;
-}
-
-/* ============================================
-   ABOUT
-   ============================================ */
-.about-grid {
-  display: grid;
-  grid-template-columns: 5fr 4fr;
-  gap: var(--s-16);
-  align-items: start;
-}
-.about-pullquote {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(24px, 1.5rem + 1vw, 32px);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: var(--s-6);
-}
-.about-body p {
-  font-size: 16px;
-  line-height: 1.65;
-  color: var(--ink-3);
-  margin-bottom: var(--s-4);
-  max-width: 60ch;
-}
-.about-card {
-  padding: var(--s-8);
-  border-radius: var(--radius-lg);
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  position: sticky;
-  top: 100px;
-}
-.about-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 22px;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-.about-role {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: var(--ink-4);
-  margin-bottom: var(--s-4);
-  text-transform: uppercase;
-}
-.about-bio {
-  font-size: 14px;
-  color: var(--ink-3);
-  line-height: 1.6;
-  margin-bottom: var(--s-6);
-}
-.about-links {
-  display: flex;
-  gap: var(--s-2);
-  flex-wrap: wrap;
-}
-@media (max-width: 900px) {
-  .about-grid { grid-template-columns: 1fr; gap: var(--s-10); }
-  .about-card { position: static; }
-}
-
-/* ============================================
-   FINAL CTA
-   ============================================ */
-.cta {
-  padding: clamp(80px, 12vw, 140px) 0;
-  background: var(--dark);
-  color: #F5F3EE;
-  position: relative;
-  overflow: hidden;
-}
-.cta::before {
-  content: '';
-  position: absolute; inset: 0;
-  background:
-    radial-gradient(600px 400px at 20% 30%, rgba(77,155,232,0.16), transparent 65%),
-    radial-gradient(500px 300px at 85% 70%, rgba(232,167,60,0.10), transparent 65%);
-  pointer-events: none;
-}
-.cta-inner {
-  position: relative;
-  text-align: center;
-  max-width: 780px;
-  margin: 0 auto;
-}
-.cta-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-3xl);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: var(--s-5);
-  color: #F5F3EE;
-}
-.cta-desc {
-  font-size: 18px;
-  line-height: 1.55;
-  color: rgba(245,243,238,0.7);
-  max-width: 56ch;
-  margin: 0 auto var(--s-10);
-}
-.cta-buttons {
-  display: flex;
-  gap: var(--s-3);
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.cta-buttons .btn-primary {
-  background: #F5F3EE;
-  color: var(--dark);
-}
-.cta-buttons .btn-primary:hover {
-  background: #fff;
-}
-.cta-buttons .btn-outline {
-  background: transparent;
-  color: #F5F3EE;
-  border-color: rgba(245,243,238,0.24);
-}
-.cta-buttons .btn-outline:hover {
-  border-color: #F5F3EE;
-  background: rgba(245,243,238,0.05);
-}
-
-/* ============================================
-   FOOTER
-   ============================================ */
-.footer {
-  background: var(--dark);
-  color: rgba(245,243,238,0.72);
-  padding: var(--s-12) 0 var(--s-8);
-  border-top: 1px solid rgba(245,243,238,0.06);
-}
-.footer-inner {
-  display: grid;
-  grid-template-columns: 2fr 3fr;
-  gap: var(--s-10);
-  padding-bottom: var(--s-10);
-  border-bottom: 1px solid rgba(245,243,238,0.06);
-}
-.footer-brand {
-  max-width: 30ch;
-}
-.footer-wordmark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(48px, 8vw, 92px);
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  color: #F5F3EE;
-  margin-bottom: var(--s-4);
-}
-.footer-tagline {
-  font-size: 14px;
-  color: rgba(245,243,238,0.6);
-  line-height: 1.55;
-}
-.footer-cols {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--s-8);
-}
-.footer-col-title {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(245,243,238,0.5);
-  margin-bottom: var(--s-4);
-}
-.footer-col a {
-  display: block;
-  padding: 4px 0;
-  font-size: 14px;
-  color: rgba(245,243,238,0.75);
-  transition: color 160ms var(--ease);
-}
-.footer-col a:hover { color: #F5F3EE; }
-.footer-bottom {
-  padding-top: var(--s-6);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--s-4);
-  font-size: 12px;
-  color: rgba(245,243,238,0.5);
-  font-family: var(--font-mono);
-  flex-wrap: wrap;
-}
-@media (max-width: 900px) {
-  .footer-inner { grid-template-columns: 1fr; }
-  .footer-cols { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 500px) {
-  .footer-cols { grid-template-columns: 1fr; }
-}
-
-/* ============================================
-   QUOTE MODAL
-   ============================================ */
-.modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(10,10,10,0.55);
-  backdrop-filter: blur(6px);
-  z-index: 100;
-  display: none;
-  padding: var(--s-6);
-  overflow: auto;
-}
-.modal.show { display: flex; align-items: center; justify-content: center; }
-.modal-card {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-xl);
-  padding: var(--s-10);
-  max-width: 520px;
-  width: 100%;
-  box-shadow: var(--shadow-lg);
-  animation: modalPop 300ms var(--ease);
-}
-@keyframes modalPop {
-  from { transform: translateY(20px) scale(0.98); opacity: 0; }
-  to { transform: translateY(0) scale(1); opacity: 1; }
-}
-.modal-card h2 {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 28px;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-bottom: var(--s-2);
-}
-.modal-desc {
-  font-size: 15px;
-  color: var(--ink-3);
-  margin-bottom: var(--s-8);
-}
-.form-group { margin-bottom: var(--s-5); }
-.form-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-.form-input {
-  width: 100%;
-  padding: 12px 14px;
-  background: var(--bg-elev);
-  border: 1px solid var(--line-2);
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  color: var(--ink);
-  transition: border-color 160ms var(--ease);
-}
-.form-input:focus {
-  outline: 0;
-  border-color: var(--ink);
-}
-.form-textarea {
-  min-height: 100px;
-  resize: vertical;
-  font-family: inherit;
-}
-.modal-actions {
-  display: flex;
-  gap: var(--s-2);
-  justify-content: flex-end;
-  margin-top: var(--s-6);
-}
-
-/* ============================================
-   REVEAL
-   ============================================ */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
-}
-.reveal.revealed { opacity: 1; transform: translateY(0); }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
-/* Utility */
-.mono { font-family: var(--font-mono); }
-.center { text-align: center; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition-duration:.01ms !important; } }
 </style>
 </head>
 <body>
@@ -1207,10 +219,10 @@ input,textarea,select { font: inherit; color: inherit; }
 <!-- ============================================
      HEADER
      ============================================ -->
-<header class="header" id="header">
+<header class="header">
   <div class="nav">
     <a class="brand" href="#top">
-      <span class="brand-mark">PW</span>
+      <img src="/assets/palm-mark.png" alt="" width="41" height="44">
       <span>PalmWeb</span>
     </a>
     <div class="nav-links">
@@ -1222,12 +234,8 @@ input,textarea,select { font: inherit; color: inherit; }
       <a href="/golf/">Golf outings</a>
     </div>
     <div class="nav-actions">
-      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      </button>
       <a class="btn btn-primary btn-sm" href="#" data-open-quote>
         Start a project
-        <svg class="arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l7 6-7 6"/></svg>
       </a>
       <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Open menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -1249,58 +257,26 @@ input,textarea,select { font: inherit; color: inherit; }
      HERO
      ============================================ -->
 <section id="top" class="hero">
-  <div class="container hero-inner">
-    <div class="hero-status">
-      <span class="dot"></span>
-      Booking Q1 2027 projects
-    </div>
-
-    <h1 class="hero-title">
-      Websites your customers <em>actually trust.</em>
-    </h1>
-
-    <p class="hero-lede">
-      PalmWeb builds hand-coded custom websites, practical automation, and internal tools for locally owned businesses. No templates, no page builders — just distinctive, fast sites built to convert.
-    </p>
-
-    <div class="hero-ctas">
-      <a class="btn btn-primary btn-lg" href="#" data-open-quote>
-        Start a project
-        <svg class="arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l7 6-7 6"/></svg>
-      </a>
-      <a class="btn btn-outline btn-lg" href="#work">See recent work</a>
-    </div>
-
-    <div class="hero-marquee">
-      <div class="hero-principles">
-        <div class="principle">
-          <span class="principle-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          </span>
-          <div>
-            <div class="principle-title">Hand-coded</div>
-            <div class="principle-desc">No WordPress, Wix, or Squarespace. Every line written from scratch.</div>
-          </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-title">Websites your customers actually trust.</h1>
+        <p class="hero-lede">PalmWeb designs and builds websites for local businesses. Yours is made from scratch, easy to use on a phone, and priced up front.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="#" data-open-quote>Start a project</a>
+          <a class="btn btn-outline btn-lg" href="#work">See recent work</a>
         </div>
-        <div class="principle">
-          <span class="principle-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </span>
-          <div>
-            <div class="principle-title">2–3 week delivery</div>
-            <div class="principle-desc">Most projects go from first call to live site in under a month.</div>
-          </div>
-        </div>
-        <div class="principle">
-          <span class="principle-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </span>
-          <div>
-            <div class="principle-title">Fixed pricing</div>
-            <div class="principle-desc">Clear quote up front. No hourly billing, no surprise invoices.</div>
-          </div>
-        </div>
+        <p class="hero-note">Now booking projects for early 2027.</p>
       </div>
+      <div class="hero-shots">
+        <img src="/assets/work-abby.jpg" alt="Abby Jones Photography website" width="1440" height="900">
+        <img src="/assets/work-missy.jpg" alt="Missy Wagner Real Estate website" width="1440" height="900">
+      </div>
+    </div>
+    <div class="hero-principles">
+      <div><div class="principle-title">Made for you</div><div class="principle-desc">No templates. Your site is designed around your business.</div></div>
+      <div><div class="principle-title">Ready in 2 to 3 weeks</div><div class="principle-desc">Most projects go from first call to live site in under a month.</div></div>
+      <div><div class="principle-title">One clear price</div><div class="principle-desc">You get a fixed quote up front, with no hourly billing.</div></div>
     </div>
   </div>
 </section>
@@ -1311,93 +287,59 @@ input,textarea,select { font: inherit; color: inherit; }
 <section id="work" class="section">
   <div class="container">
     <div class="section-head">
-      <span class="section-eyebrow">Selected Work</span>
-      <h2 class="section-title">Recent client projects.</h2>
-      <p class="section-desc">A few of the sites and systems we've shipped for real businesses. Every one is fully live.</p>
+      <h2 class="section-title">Recent client projects</h2>
+      <p class="section-desc">Real sites for real businesses. All of them are live, so take a look around.</p>
     </div>
 
     <div class="work-list">
       <!-- CASE 1: CCRS -->
-      <article class="case reveal">
+      <article class="case">
         <div class="case-body">
-          <div class="case-index">01 &nbsp;/&nbsp; Healthcare · DME</div>
-          <h3 class="case-title">CCRS — Cold Compression Recovery Solutions</h3>
-          <p class="case-desc">
-            A conversion-focused site for a Dallas-based DME partner distributing the NICE1 Cold + Compression Therapy System. Built for two distinct audiences — patients seeking opioid-free recovery and hospitals sourcing supply-chain solutions.
-          </p>
-          <div class="case-tags">
-            <span class="case-tag">Healthcare</span>
-            <span class="case-tag">Multi-page</span>
-            <span class="case-tag">Product Catalog</span>
-            <span class="case-tag">Rental Flow</span>
-            <span class="case-tag">Lead Capture</span>
-          </div>
+          <h3 class="case-title">Cold Compression Recovery Solutions (CCRS)</h3>
+          <div class="case-index">Healthcare</div>
+          <p class="case-desc">CCRS supplies the NICE1 cold and compression therapy system from Dallas. The site gives patients and hospitals each a clear path, with a product catalog and rental requests built in.</p>
           <div class="case-meta">
             <a class="btn btn-primary btn-sm" href="https://recoverwithccrs.com" target="_blank" rel="noopener noreferrer">
               Visit site
-              <svg class="arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
-            <span class="case-url">recoverwithccrs.com</span>
           </div>
         </div>
         <a class="case-media" href="https://recoverwithccrs.com" target="_blank" rel="noopener noreferrer" aria-label="Visit CCRS">
-          <img src="assets/ccrs-preview.png" alt="CCRS website preview" loading="lazy">
+          <img src="/assets/work-ccrs.jpg" width="1440" height="900" alt="CCRS website preview" loading="lazy">
         </a>
       </article>
 
       <!-- CASE 2: Abby Jones Photography -->
-      <article class="case case--reverse reveal">
+      <article class="case case--reverse">
         <div class="case-body">
-          <div class="case-index">02 &nbsp;/&nbsp; Photography · Portfolio</div>
           <h3 class="case-title">Abby Jones Photography</h3>
-          <p class="case-desc">
-            An editorial portfolio site for a wedding + portrait photographer based in Buffalo and Germany. Full-bleed hero photography, an asymmetric gallery grid, and a single clear inquiry path built to convert browsers into booked shoots.
-          </p>
-          <div class="case-tags">
-            <span class="case-tag">Photography</span>
-            <span class="case-tag">Editorial</span>
-            <span class="case-tag">Gallery Grid</span>
-            <span class="case-tag">Inquiry Flow</span>
-            <span class="case-tag">Custom Domain</span>
-          </div>
+          <div class="case-index">Wedding and portrait photography</div>
+          <p class="case-desc">Abby photographs weddings and portraits in Buffalo and Germany. Her photos lead every page, and there's one simple way to ask about a date.</p>
           <div class="case-meta">
             <a class="btn btn-primary btn-sm" href="https://abbyjonesphotography.com" target="_blank" rel="noopener noreferrer">
               Visit site
-              <svg class="arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
-            <span class="case-url">abbyjonesphotography.com</span>
           </div>
         </div>
         <a class="case-media" href="https://abbyjonesphotography.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Abby Jones Photography">
-          <img src="assets/abby-preview.png" alt="Abby Jones Photography website preview" loading="lazy">
+          <img src="/assets/work-abby.jpg" width="1440" height="900" alt="Abby Jones Photography website preview" loading="lazy">
         </a>
       </article>
 
       <!-- CASE 3: Missy Wagner Real Estate -->
-      <article class="case reveal">
+      <article class="case">
         <div class="case-body">
-          <div class="case-index">03 &nbsp;/&nbsp; Real Estate · Local Business</div>
           <h3 class="case-title">Missy Wagner Real Estate</h3>
-          <p class="case-desc">
-            A polished personal-brand site for a Keller Williams agent serving Plainville, Wrentham, and the surrounding towns. Triptych hero, clear service breakdowns, and prominent call / text CTAs — designed to convert first-time visitors into booked consultations.
-          </p>
-          <div class="case-tags">
-            <span class="case-tag">Real Estate</span>
-            <span class="case-tag">Personal Brand</span>
-            <span class="case-tag">Lead Capture</span>
-            <span class="case-tag">Local SEO</span>
-            <span class="case-tag">Custom Domain</span>
-          </div>
+          <div class="case-index">Real estate</div>
+          <p class="case-desc">Missy sells homes in Plainville, Wrentham and nearby towns. Visitors can see what she offers and call or text her right from their phone.</p>
           <div class="case-meta">
             <a class="btn btn-primary btn-sm" href="https://missywagnerre.com" target="_blank" rel="noopener noreferrer">
               Visit site
-              <svg class="arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg>
             </a>
-            <span class="case-url">missywagnerre.com</span>
           </div>
         </div>
         <a class="case-media" href="https://missywagnerre.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Missy Wagner Real Estate">
-          <img src="assets/missy-preview.png" alt="Missy Wagner Real Estate website preview" loading="lazy">
+          <img src="/assets/work-missy.jpg" width="1440" height="900" alt="Missy Wagner Real Estate website preview" loading="lazy">
         </a>
       </article>
     </div>
@@ -1410,57 +352,56 @@ input,textarea,select { font: inherit; color: inherit; }
 <section class="section section--tight section--alt">
   <div class="container">
     <div class="section-head center">
-      <span class="section-eyebrow">Concept Samples</span>
-      <h2 class="section-title">More examples across industries.</h2>
-      <p class="section-desc">Concept sites built to show what a PalmWeb project could look like for your business. Open any to explore the full working design.</p>
+      <h2 class="section-title">More examples</h2>
+      <p class="section-desc">Sample sites I made to show what yours could look like. Open any one to click through it.</p>
     </div>
 
     <div class="center">
       <button class="samples-toggle" onclick="toggleSamples(this)" aria-expanded="false">
-        <span class="samples-toggle-text">View 5 concept samples</span>
+        <span class="samples-toggle-text">View 5 sample sites</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
     </div>
 
     <div id="samples-collapse" class="samples-collapse">
       <div class="samples-grid">
-        <div class="sample-card reveal">
+        <div class="sample-card">
           <div class="sample-preview"><img src="assets/preview-restaurant.jpg" alt="Restaurant sample preview" loading="lazy"></div>
           <div class="sample-info">
             <div class="sample-type">Restaurant</div>
             <h3>Modern American Restaurant</h3>
-            <p>Warm editorial design with menu highlights, reservation CTAs, and a full mobile experience.</p>
+            <p>A warm look with the menu up front and an easy way to book a table.</p>
             <a class="btn btn-outline btn-sm" href="samples/restaurant.html" target="_blank" rel="noopener noreferrer">Open sample →</a>
           </div>
         </div>
-        <div class="sample-card reveal">
+        <div class="sample-card">
           <div class="sample-preview"><img src="assets/preview-law.jpg" alt="Law firm sample preview" loading="lazy"></div>
           <div class="sample-info">
             <div class="sample-type">Legal</div>
             <h3>Law Firm</h3>
-            <p>Authoritative design with practice area breakdowns, attorney profiles, and intake forms.</p>
+            <p>Clear pages for each type of case, attorney profiles and a contact form.</p>
             <a class="btn btn-outline btn-sm" href="samples/law.html" target="_blank" rel="noopener noreferrer">Open sample →</a>
           </div>
         </div>
-        <div class="sample-card reveal">
+        <div class="sample-card">
           <div class="sample-preview"><img src="assets/preview-plumbing.jpg" alt="Plumbing sample preview" loading="lazy"></div>
           <div class="sample-info">
             <div class="sample-type">Home Services</div>
             <h3>Plumbing Company</h3>
-            <p>Clean service-focused layout with booking integration, service areas, and trust signals.</p>
+            <p>Services, towns covered and a quick way to call or request a visit.</p>
             <a class="btn btn-outline btn-sm" href="samples/plumbing.html" target="_blank" rel="noopener noreferrer">Open sample →</a>
           </div>
         </div>
-        <div class="sample-card reveal">
+        <div class="sample-card">
           <div class="sample-preview"><img src="assets/preview-wellness.jpg" alt="Wellness studio sample preview" loading="lazy"></div>
           <div class="sample-info">
             <div class="sample-type">Wellness</div>
             <h3>Wellness Studio</h3>
-            <p>Calm, organic design with class schedules, instructor bios, and membership options.</p>
+            <p>A calm look with treatments explained and an easy way to request an appointment.</p>
             <a class="btn btn-outline btn-sm" href="samples/wellness.html" target="_blank" rel="noopener noreferrer">Open sample →</a>
           </div>
         </div>
-        <div class="sample-card reveal">
+        <div class="sample-card">
           <div class="sample-preview"><img src="assets/preview-baseball.jpg" alt="Bryant Baseball tracker preview" loading="lazy"></div>
           <div class="sample-info">
             <div class="sample-type">Sports · Passion Project</div>
@@ -1480,20 +421,19 @@ input,textarea,select { font: inherit; color: inherit; }
 <section id="pricing" class="section">
   <div class="container">
     <div class="section-head center">
-      <span class="section-eyebrow">Pricing</span>
-      <h2 class="section-title">Simple, transparent pricing.</h2>
-      <p class="section-desc">Fixed project quotes. You'll always know the cost before any work begins — no hourly billing, no surprises.</p>
+      <h2 class="section-title">Simple pricing</h2>
+      <p class="section-desc">You'll know the full cost before any work begins.</p>
     </div>
 
     <div class="pricing-grid">
-      <div class="pricing-card reveal">
-        <div class="pricing-tier">Starter</div>
-        <div class="pricing-price">$400<span class="note">starting at</span></div>
+      <div class="pricing-card">
+        <div class="pricing-top"><div class="pricing-tier">Starter</div></div>
+        <div class="pricing-price">$400<span class="note">starting price</span></div>
         <p class="pricing-desc">A clean, fast website to get your business online and looking professional.</p>
         <ul class="pricing-features">
           <li>Up to 3 pages</li>
-          <li>Mobile-first custom design</li>
-          <li>Contact form + email notifications</li>
+          <li>Custom design that works on phones</li>
+          <li>Contact form that emails you</li>
           <li>Google Analytics setup</li>
           <li>1 round of revisions</li>
           <li>Hosting &amp; domain guidance</li>
@@ -1501,31 +441,30 @@ input,textarea,select { font: inherit; color: inherit; }
         <a class="btn btn-outline" href="#" data-open-quote>Get a quote</a>
       </div>
 
-      <div class="pricing-card featured reveal">
-        <div class="pricing-badge">Most Popular</div>
-        <div class="pricing-tier">Business</div>
-        <div class="pricing-price">$1,200<span class="note">starting at</span></div>
+      <div class="pricing-card featured">
+        <div class="pricing-top"><div class="pricing-tier">Business</div><div class="pricing-badge">Most popular</div></div>
+        <div class="pricing-price">$1,200<span class="note">starting price</span></div>
         <p class="pricing-desc">A full site with the tools your business actually needs to generate leads.</p>
         <ul class="pricing-features">
           <li>Up to 8 pages</li>
-          <li>Custom branding &amp; design system</li>
-          <li>Lead capture + automation</li>
-          <li>SEO-ready structure</li>
+          <li>Custom branding and design</li>
+          <li>Lead forms and automation</li>
+          <li>Set up for Google search</li>
           <li>2 rounds of revisions</li>
           <li>30 days of post-launch support</li>
         </ul>
         <a class="btn btn-primary" href="#" data-open-quote>Get a quote</a>
       </div>
 
-      <div class="pricing-card reveal">
-        <div class="pricing-tier">Custom</div>
+      <div class="pricing-card">
+        <div class="pricing-top"><div class="pricing-tier">Custom</div></div>
         <div class="pricing-price">Let's talk<span class="note">&nbsp;</span></div>
-        <p class="pricing-desc">For businesses that need more — automation, portals, calculators, or complex tools.</p>
+        <p class="pricing-desc">For businesses that need more, like customer portals, calculators or automation.</p>
         <ul class="pricing-features">
           <li>Unlimited pages</li>
           <li>Custom web apps &amp; tools</li>
-          <li>Advanced automation workflows</li>
-          <li>Third-party integrations</li>
+          <li>Advanced automation</li>
+          <li>Connections to tools you already use</li>
           <li>Ongoing retainer options</li>
           <li>Priority support</li>
         </ul>
@@ -1533,7 +472,7 @@ input,textarea,select { font: inherit; color: inherit; }
       </div>
     </div>
 
-    <p class="pricing-note">All projects include hosting setup, SSL, mobile optimization, and a Google-indexed launch. Prices vary based on complexity — your quote will be exact before any work starts.</p>
+    <p class="pricing-note">Every project includes hosting setup, a secure site and a Google-ready launch. Your quote will be exact before any work starts.</p>
   </div>
 </section>
 
@@ -1543,31 +482,30 @@ input,textarea,select { font: inherit; color: inherit; }
 <section id="process" class="section section--alt">
   <div class="container">
     <div class="section-head center">
-      <span class="section-eyebrow">Process</span>
-      <h2 class="section-title">How it works.</h2>
+      <h2 class="section-title">How it works</h2>
       <p class="section-desc">Four short stages from first call to live site.</p>
     </div>
 
     <div class="process-grid">
-      <div class="process-step reveal">
-        <div class="process-num">Step 01</div>
+      <div class="process-step">
+        <div class="process-num">1</div>
         <h3>Discovery Call</h3>
-        <p>We talk through your goals, audience, and budget. No commitment — just a clear picture of what you need.</p>
+        <p>We talk through your goals, audience, and budget. No commitment, just a clear picture of what you need.</p>
       </div>
-      <div class="process-step reveal">
-        <div class="process-num">Step 02</div>
+      <div class="process-step">
+        <div class="process-num">2</div>
         <h3>Design &amp; Build</h3>
         <p>I design and code your site from scratch. You see progress along the way and give feedback in real time.</p>
       </div>
-      <div class="process-step reveal">
-        <div class="process-num">Step 03</div>
+      <div class="process-step">
+        <div class="process-num">3</div>
         <h3>Review &amp; Refine</h3>
         <p>Two rounds of revisions are included. We make sure everything looks right and works before it goes live.</p>
       </div>
-      <div class="process-step reveal">
-        <div class="process-num">Step 04</div>
+      <div class="process-step">
+        <div class="process-num">4</div>
         <h3>Launch &amp; Support</h3>
-        <p>Your site goes live. I handle hosting setup, domain config, and any questions that come up after launch.</p>
+        <p>Your site goes live. I handle hosting, your domain, and any questions that come up after launch.</p>
       </div>
     </div>
   </div>
@@ -1578,9 +516,8 @@ input,textarea,select { font: inherit; color: inherit; }
      ============================================ -->
 <section id="golf" class="section section--tight">
   <div class="container">
-    <article class="case reveal">
+    <article class="case">
       <div class="case-body">
-        <span class="section-eyebrow">Golf Outings</span>
         <h2 class="case-title">Running a charity golf outing?</h2>
         <p class="case-desc">I build outing sites too, with golfer registration, sponsor tiers and donations. It's a flat $399 with no per-golfer fees, and the money goes straight to your organization.</p>
         <div class="case-meta">
@@ -1601,52 +538,51 @@ input,textarea,select { font: inherit; color: inherit; }
 <section id="faq" class="section">
   <div class="container">
     <div class="section-head center">
-      <span class="section-eyebrow">FAQ</span>
-      <h2 class="section-title">Common questions.</h2>
+      <h2 class="section-title">Common questions</h2>
     </div>
 
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
           How much does a website cost?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-answer"><div class="faq-answer-inner">Every project is different, but most PalmWeb sites range from $400 to $3,000 depending on the number of pages, custom features, and turnaround. You'll get a clear quote before any work begins.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
           How long does it take to build a site?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-answer"><div class="faq-answer-inner">Most sites are delivered within 1–3 weeks. Simple one-pagers can be done in days. More complex builds with automation, portals, or custom tools take 3–4 weeks.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
           Do you use WordPress or page builders?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
-        <div class="faq-answer"><div class="faq-answer-inner">No. Every PalmWeb site is hand-coded. That means faster load times, no plugin bloat, no surprise security updates, and a site that does exactly what you need — nothing more, nothing less.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">No. Every PalmWeb site is built from scratch. It loads quickly, there are no plugins to keep updated, and it does exactly what you need.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
           Can you help with hosting and domains?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
-        <div class="faq-answer"><div class="faq-answer-inner">Yes. I set up hosting on GitHub Pages, Vercel, Netlify, or any platform that fits your needs. Domain registration and DNS configuration are included at no extra charge.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. I set up the hosting and connect your domain at no extra charge.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
           What if I need changes after launch?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
         <div class="faq-answer"><div class="faq-answer-inner">I offer ongoing maintenance packages or one-off updates. Minor content changes are usually quick and affordable. Bigger feature additions get a separate quote.</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+        <button class="faq-question" onclick="toggleFaq(this)" aria-expanded="false">
           Do you work with businesses outside of my area?
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         </button>
-        <div class="faq-answer"><div class="faq-answer-inner">Absolutely. Everything is done remotely — calls, design reviews, and file sharing all happen online. I work with businesses across the U.S. and internationally.</div></div>
+        <div class="faq-answer"><div class="faq-answer-inner">Absolutely. Calls, design reviews and file sharing all happen online. I work with businesses across the U.S. and internationally.</div></div>
       </div>
     </div>
   </div>
@@ -1659,18 +595,17 @@ input,textarea,select { font: inherit; color: inherit; }
   <div class="container">
     <div class="about-grid">
       <div>
-        <span class="section-eyebrow">About</span>
-        <p class="about-pullquote">Built by someone who gets local business — and cares how a site actually performs after it's live.</p>
+        <h2 class="section-title">Built by someone who gets local business</h2>
         <div class="about-body">
-          <p>PalmWeb is run by Mason Palmieri. I build websites, automation workflows, and internal tools for small businesses that need a strong web presence without the agency overhead.</p>
+          <p>PalmWeb is run by Mason Palmieri. I build websites and simple tools for small businesses that want to look good online without hiring an agency.</p>
           <p>Every project is treated like my own business. Clear communication, honest pricing, and work I'm proud to put my name on.</p>
         </div>
       </div>
 
       <aside class="about-card">
         <div class="about-name">Mason Palmieri</div>
-        <div class="about-role">Founder · PalmWeb LLC</div>
-        <p class="about-bio">Full-stack web developer and automation consultant specializing in locally owned businesses. I build sites that look great, load fast, and actually help your business grow.</p>
+        <div class="about-role">Founder, PalmWeb LLC</div>
+        <p class="about-bio">Based in North Attleboro, MA. I'm the one who answers your email, designs your site and helps you after it's live.</p>
         <div class="about-links">
           <a class="btn btn-primary btn-sm" href="mailto:mason@palmweb.net">Email me</a>
           <a class="btn btn-outline btn-sm" href="#" data-open-quote>Start a project</a>
@@ -1685,12 +620,11 @@ input,textarea,select { font: inherit; color: inherit; }
      ============================================ -->
 <section class="cta">
   <div class="container cta-inner">
-    <h2 class="cta-title">Ready to upgrade your web presence?</h2>
-    <p class="cta-desc">Tell me about your project. I'll respond with an honest assessment and a clear quote — usually within 24 hours.</p>
+    <h2 class="cta-title">Ready for a better website?</h2>
+    <p class="cta-desc">Tell me about your project. I'll reply with an honest opinion and a clear quote, usually within 24 hours.</p>
     <div class="cta-buttons">
       <a class="btn btn-primary btn-lg" href="#" data-open-quote>
         Request a quote
-        <svg class="arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l7 6-7 6"/></svg>
       </a>
       <a class="btn btn-outline btn-lg" href="mailto:mason@palmweb.net">Email directly</a>
     </div>
@@ -1704,8 +638,9 @@ input,textarea,select { font: inherit; color: inherit; }
   <div class="container">
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="footer-wordmark">PalmWeb</div>
-        <div class="footer-tagline">Custom hand-coded websites, automation, and internal tools for locally owned businesses.</div>
+        <a class="brand" href="#top"><img src="/assets/palm-mark.png" alt="" width="41" height="44">
+      <span>PalmWeb</span></a>
+        <div class="footer-tagline">Custom websites for local businesses.</div>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
@@ -1724,8 +659,8 @@ input,textarea,select { font: inherit; color: inherit; }
           <a href="#" data-open-quote>Start a project</a>
         </div>
         <div class="footer-col">
-          <div class="footer-col-title">Elsewhere</div>
-          <a href="https://recoverwithccrs.com" target="_blank" rel="noopener noreferrer">RecoverWithCCRS</a>
+          <div class="footer-col-title">Client sites</div>
+          <a href="https://recoverwithccrs.com" target="_blank" rel="noopener noreferrer">CCRS</a>
           <a href="https://abbyjonesphotography.com" target="_blank" rel="noopener noreferrer">Abby Jones Photography</a>
           <a href="https://missywagnerre.com" target="_blank" rel="noopener noreferrer">Missy Wagner Real Estate</a>
         </div>
@@ -1733,7 +668,6 @@ input,textarea,select { font: inherit; color: inherit; }
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> PalmWeb LLC. North Attleboro, MA.</span>
-      <span>Hand-coded, obviously.</span>
     </div>
   </div>
 </footer>
@@ -1742,8 +676,8 @@ input,textarea,select { font: inherit; color: inherit; }
      QUOTE MODAL
      ============================================ -->
 <div class="modal" id="quoteModal">
-  <div class="modal-card">
-    <h2>Request a quote</h2>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+    <h2 id="quoteTitle">Request a quote</h2>
     <p class="modal-desc">Tell me about your project and I'll get back to you within 24 hours.</p>
 
     <form id="quoteForm" onsubmit="return false;">
@@ -1756,8 +690,8 @@ input,textarea,select { font: inherit; color: inherit; }
         <input class="form-input" id="qEmail" name="email" type="email" placeholder="you@company.com" required>
       </div>
       <div class="form-group">
-        <label class="form-label" for="qProject">Project Details</label>
-        <textarea class="form-input form-textarea" id="qProject" name="details" placeholder="What are you looking for? (website, automation, redesign, etc.)" required></textarea>
+        <label class="form-label" for="qProject">About your project</label>
+        <textarea class="form-input form-textarea" id="qProject" name="details" placeholder="What does your business do, and what do you need?" required></textarea>
       </div>
 
       <div class="modal-actions">
@@ -1775,39 +709,6 @@ input,textarea,select { font: inherit; color: inherit; }
 /* Year */
 document.getElementById('year').textContent = new Date().getFullYear();
 
-/* Dark mode toggle */
-(function(){
-  const toggle = document.querySelector('[data-theme-toggle]');
-  const root = document.documentElement;
-  const saved = localStorage.getItem('pw-theme');
-  let theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  root.setAttribute('data-theme', theme);
-  updateToggleIcon();
-
-  toggle && toggle.addEventListener('click', () => {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', theme);
-    try { localStorage.setItem('pw-theme', theme); } catch(e) {}
-    updateToggleIcon();
-  });
-
-  function updateToggleIcon() {
-    if (!toggle) return;
-    toggle.innerHTML = theme === 'dark'
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-    toggle.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
-  }
-})();
-
-/* Header scrolled state */
-(function(){
-  const header = document.getElementById('header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-})();
-
 /* Mobile menu */
 function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
 function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
@@ -1818,7 +719,7 @@ function toggleSamples(btn) {
   const isOpen = btn.classList.toggle('open');
   collapse.classList.toggle('open', isOpen);
   btn.setAttribute('aria-expanded', isOpen);
-  btn.querySelector('.samples-toggle-text').textContent = isOpen ? 'Hide samples' : 'View 5 concept samples';
+  btn.querySelector('.samples-toggle-text').textContent = isOpen ? 'Hide samples' : 'View 5 sample sites';
 }
 
 /* FAQ accordion */
@@ -1829,9 +730,11 @@ function toggleFaq(btn) {
   document.querySelectorAll('.faq-item.open').forEach(el => {
     el.classList.remove('open');
     el.querySelector('.faq-answer').style.maxHeight = '0';
+    el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
   });
   if (!isOpen) {
     item.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
     answer.style.maxHeight = answer.scrollHeight + 'px';
   }
 }
@@ -1842,6 +745,7 @@ document.querySelectorAll('[data-open-quote]').forEach(btn => {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     quoteModal.classList.add('show');
+    document.getElementById('qName').focus();
   });
 });
 function sendQuote(link) {
@@ -1856,17 +760,6 @@ function sendQuote(link) {
 function closeQuote() { quoteModal.classList.remove('show'); }
 quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) closeQuote(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQuote(); });
-
-/* Scroll reveal */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('revealed');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 /* Smooth scroll for anchor links */
 document.querySelectorAll('a[href^="#"]').forEach(a => {
