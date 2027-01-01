@@ -670,6 +670,16 @@
       color: var(--gray-600);
       line-height: 1.5;
     }
+    .card-transaction-text a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .stats-empty {
+      font-size: 13px;
+      color: var(--gray-600);
+    }
 
     /* Card footer link */
     .card-footer {
@@ -1081,7 +1091,7 @@
       </p>
       <div class="footer-divider"></div>
       <p class="footer-text">
-        Player cards and notes as of January 1, 2027. Season stats load live from MLB.com and MiLB.com.<br>
+        Player cards and notes as of January 1, 2027. Career and season stats load live from MLB.com and MiLB.com.<br>
         &copy; 2027 PalmWeb LLC. Not affiliated with MLB or Bryant University.
       </p>
     </div>
@@ -1164,7 +1174,7 @@
         award: "2025 PCL MVP",
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/669899/headshot/silo/current",
         mlb_url: "https://www.mlb.com/player/ryan-ward-669899",
-        transactions: "Apr 19, 2026: MLB debut with Dodgers. Hit .218 with 3 HR and 12 RBI in 20 games. Sep 16, 2026: Designated for assignment. Sep 22, 2026: Contract sold to the Chunichi Dragons of Japan's NPB, where he is set to play in 2027.",
+        transactions: "Apr 19, 2026: MLB debut with Dodgers. Hit .218 with 3 HR and 12 RBI in 20 games. Sep 16, 2026: Designated for assignment. Sep 22, 2026: <a href='https://www.mlbtraderumors.com/2026/09/ryan-ward-acquired-by-npbs-chunichi-dragons.html' target='_blank' rel='noopener noreferrer'>Contract sold to the Chunichi Dragons</a> of Japan's NPB, where he is set to play in 2027.",
         org_color: "#0b4ea2",
         mlbId: 669899,
         statGroup: "hitting",
@@ -1275,6 +1285,32 @@
         mlbId: 814537,
         statGroup: "pitching",
         career_level: "Minor League"
+      },
+      {
+        name: "Casey Wensley",
+        number: null,
+        position: "OF",
+        bats_throws: "L/R",
+        height: "6'0\"",
+        weight: 185,
+        born: "8/16/2005",
+        birthplace: "Brockton, MA",
+        draft: "UDFA, LAA (2026)",
+        college: "Bryant",
+        debut: null,
+        current_team: "ACL Angels",
+        org: "Los Angeles Angels",
+        level: "Rookie",
+        status: "Active",
+        type: "position",
+        career_stats: null,
+        headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/844120/headshot/silo/current",
+        mlb_url: "https://www.milb.com/player/casey-wensley-844120",
+        transactions: "Jul 2026: Signed with Angels as an undrafted free agent after hitting .319 with 30 steals in his one season at Bryant. Jul 28, 2026: Assigned to the Rookie-level ACL Angels.",
+        org_color: "#BA0021",
+        mlbId: 844120,
+        statGroup: "hitting",
+        career_level: "Minor League"
       }
     ];
 
@@ -1282,6 +1318,7 @@
     const ORG_ABBREV = {
       "Boston Red Sox": "BOS",
       "Atlanta Braves": "ATL",
+      "Los Angeles Angels": "LAA",
       "Los Angeles Dodgers": "LAD",
       "Detroit Tigers": "DET",
       "Washington Nationals": "WSH",
@@ -1404,6 +1441,7 @@
     }
 
     function renderStatsRow(player) {
+      if (!player.career_stats) return '<div class="stats-empty">No pro games yet</div>';
       if (player.type === 'pitcher') {
         const s = player.career_stats;
         return `
@@ -1479,6 +1517,32 @@
       const current = await fetchSeason(player, year);
       if (current.levels.length || current.gameLogs.length) return current;
       return fetchSeason(player, year - 1);
+    }
+
+    // Replace each card's saved career line with current totals. The saved numbers
+    // in PLAYERS are only a placeholder while loading or if MLB can't be reached.
+    async function updateCareerStats() {
+      await Promise.all(PLAYERS.map(async player => {
+        try {
+          const scope = player.career_level === 'MLB' ? 'sportId=1' : 'leagueListId=milb_all';
+          const data = await fetchJson(
+            `${STATS_API}/people/${player.mlbId}/stats?stats=career&group=${player.statGroup}&${scope}`);
+          const splits = (data.stats && data.stats[0] && data.stats[0].splits) || [];
+          // Sport 1 is MLB; sport 21 is the combined total across all minor league levels
+          const totalId = player.career_level === 'MLB' ? 1 : 21;
+          const total = splits.find(s => s.sport && s.sport.id === totalId)
+            || (splits.length === 1 ? splits[0] : null);
+          if (!total) return;
+          const s = total.stat;
+          player.career_stats = player.type === 'pitcher'
+            ? { W: s.wins, L: s.losses, ERA: s.era, G: s.gamesPlayed, SV: s.saves, IP: s.inningsPitched, SO: s.strikeOuts, WHIP: s.whip }
+            : { AB: s.atBats, AVG: s.avg, HR: s.homeRuns, RBI: s.rbi, SB: s.stolenBases, OPS: s.ops };
+          const row = document.querySelector(`[data-career="${player.mlbId}"]`);
+          if (row) row.innerHTML = renderStatsRow(player);
+        } catch (err) {
+          // Keep the saved numbers
+        }
+      }));
     }
 
     // The header switches to the new year once any tracked player has appeared in a game
@@ -1772,7 +1836,7 @@
 
             <div class="card-stats">
               <div class="card-stats-title">${player.career_level} Career Stats</div>
-              ${renderStatsRow(player)}
+              <div data-career="${player.mlbId}">${renderStatsRow(player)}</div>
               ${awardDisplay}
             </div>
 
@@ -1868,6 +1932,7 @@
       renderFilters();
       renderPlayers();
       updateSeasonLabel();
+      updateCareerStats();
     });
   </script>
 </body>
