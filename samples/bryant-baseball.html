@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bryant Baseball in the Pros — PalmWeb</title>
-  <meta name="description" content="Tracking Bryant University baseball alumni currently active in professional baseball (MLB and MiLB).">
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+  <meta name="description" content="Tracking Bryant University baseball alumni in professional baseball, from MLB and MiLB to Japan's NPB.">
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
   <style>
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -544,6 +545,8 @@
       background: #4ade80;
     }
     .level-badge.injured .level-badge-dot { background: #fbbf24; }
+    .level-badge.free-agent { background: rgba(0,0,0,0.45); }
+    .level-badge.free-agent .level-badge-dot { background: #d1d5db; }
 
     /* Card body */
     .card-body { padding: 0 24px 24px; }
@@ -812,7 +815,7 @@
       transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .stats-dropdown.open {
-      max-height: 800px;
+      max-height: 1400px;
     }
     .stats-dropdown-inner {
       padding: 14px 0 4px;
@@ -867,13 +870,15 @@
       margin-bottom: 8px;
     }
     .game-log-scroll {
-      overflow-x: auto;
+      max-height: 440px;
+      overflow: auto;
       -webkit-overflow-scrolling: touch;
       border-radius: var(--radius-sm);
       border: 1px solid var(--gray-200);
       margin-bottom: 4px;
     }
     .game-log-scroll::-webkit-scrollbar {
+      width: 4px;
       height: 4px;
     }
     .game-log-scroll::-webkit-scrollbar-track {
@@ -894,6 +899,9 @@
       background: #0c2340;
     }
     .game-log-table thead th {
+      position: sticky;
+      top: 0;
+      background: #0c2340;
       padding: 7px 9px;
       font-size: 10px;
       font-weight: 600;
@@ -1006,10 +1014,10 @@
       <div class="hero-content">
         <div class="hero-eyebrow">
           <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 5C6 6.2 6 7.8 5.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M8.5 5C8 6.2 8 7.8 8.5 9" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
-          2026 Season Tracker
+          <span id="seasonLabel">2026 Season Tracker</span>
         </div>
         <h1>Bryant Baseball<br><span>in the Pros</span></h1>
-        <p class="hero-desc">Tracking Bryant University Bulldogs alumni currently active in professional baseball across MLB and MiLB organizations.</p>
+        <p class="hero-desc">Tracking Bryant University Bulldogs alumni in professional baseball, from MLB and the minors to Japan's NPB.</p>
         <div class="hero-stats-row" id="heroStats">
           <!-- Populated by JS -->
         </div>
@@ -1073,8 +1081,8 @@
       </p>
       <div class="footer-divider"></div>
       <p class="footer-text">
-        Data as of March 2026. Player data sourced from MLB.com and MiLB.com.<br>
-        &copy; 2026 PalmWeb LLC. Not affiliated with MLB or Bryant University.
+        Player cards and notes as of January 1, 2027. Season stats load live from MLB.com and MiLB.com.<br>
+        &copy; 2027 PalmWeb LLC. Not affiliated with MLB or Bryant University.
       </p>
     </div>
   </footer>
@@ -1084,160 +1092,163 @@
     const PLAYERS = [
       {
         name: "Mickey Gasper",
-        number: 11,
-        position: "C/2B",
+        number: 30,
+        position: "C/1B",
         bats_throws: "S/R",
-        height: "5'10\"",
+        height: "5'9\"",
         weight: 205,
-        age: 30,
         born: "10/11/1995",
         birthplace: "Merrimack, NH",
         draft: "2018, NYY, Rd 27",
         college: "Bryant",
         debut: "8/12/2024",
-        current_team: "Worcester Red Sox",
+        current_team: "Boston Red Sox",
         org: "Boston Red Sox",
-        level: "AAA",
-        status: "Active",
+        level: "MLB",
+        status: "Injured — recovering from surgery",
         type: "position",
-        career_stats: { AB: 113, AVG: ".133", HR: 2, RBI: 11, SB: 2, OPS: ".445" },
+        career_stats: { AB: 304, AVG: ".207", HR: 12, RBI: 35, SB: 2, OPS: ".682" },
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/681508/headshot/silo/current",
         mlb_url: "https://www.mlb.com/player/mickey-gasper-681508",
-        transactions: "Feb 2026: Claimed off waivers by Red Sox from Nationals. Mar 2026: Optioned to Worcester (AAA).",
+        transactions: "Feb 2026: Claimed off waivers by Red Sox from Nationals. 2026: .251, 10 HR, 24 RBI in 67 games for Boston. Oct 2, 2026: Surgery to repair a torn right biceps tendon. Recovery is estimated at 4–6 months, so he may miss the start of 2027.",
         org_color: "#BD3039",
         mlbId: 681508,
-        statGroup: "hitting"
+        statGroup: "hitting",
+        career_level: "MLB"
       },
       {
         name: "James Karinchak",
-        number: 22,
+        number: null,
         position: "RHP",
         bats_throws: "R/R",
         height: "6'3\"",
         weight: 215,
-        age: 30,
         born: "9/22/1995",
         birthplace: "Newburgh, NY",
         draft: "2017, CLE, Rd 9",
         college: "Bryant",
         debut: "9/14/2019",
-        current_team: "Gwinnett Stripers",
-        org: "Atlanta Braves",
-        level: "AAA",
-        status: "Active",
+        current_team: "Free Agent",
+        org: null,
+        level: "Free Agent",
+        status: "Free Agent",
         type: "pitcher",
-        career_stats: { W: 12, L: 11, ERA: "3.10", G: 174, SV: 15, IP: "165.2", SO: 253, WHIP: "1.18" },
+        career_stats: { W: 12, L: 11, ERA: "3.03", G: 183, SV: 15, IP: "175.1", SO: 261, WHIP: "1.17" },
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/675916/headshot/silo/current",
         mlb_url: "https://www.mlb.com/player/james-karinchak-675916",
-        transactions: "Dec 2025: Signed MiLB deal with Braves. 2026 ST: 0.00 ERA, 9 K in 4.1 IP.",
-        org_color: "#CE1141",
+        transactions: "Jun 10, 2026: Called up by Braves, his first MLB action since 2023. Posted a 1.86 ERA in 9 games. Nov 20, 2026: Non-tendered by Braves, making him a free agent.",
+        org_color: "#4b5563",
         mlbId: 675916,
-        statGroup: "pitching"
+        statGroup: "pitching",
+        last_org: "Atlanta Braves",
+        career_level: "MLB"
       },
       {
         name: "Ryan Ward",
-        number: 10,
-        position: "LF",
+        number: null,
+        position: "LF/1B",
         bats_throws: "L/R",
         height: "5'10\"",
         weight: 200,
-        age: 28,
         born: "2/23/1998",
         birthplace: "Worcester, MA",
         draft: "2019, LAD, Rd 8",
         college: "Bryant",
-        debut: null,
-        current_team: "Oklahoma City Comets",
-        org: "Los Angeles Dodgers",
-        level: "AAA",
+        debut: "4/19/2026",
+        current_team: "Chunichi Dragons",
+        org: "Chunichi Dragons",
+        level: "NPB",
         status: "Active",
         type: "position",
-        career_stats: { AB: 2670, AVG: ".265", HR: 150, RBI: 506, SB: 59, OPS: ".844" },
+        career_stats: { AB: 3075, AVG: ".263", HR: 168, RBI: 588, SB: 67, OPS: ".835" },
         award: "2025 PCL MVP",
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/669899/headshot/silo/current",
         mlb_url: "https://www.mlb.com/player/ryan-ward-669899",
-        transactions: "Mar 2026: Optioned to OKC (AAA). 2025 PCL MVP — .290/36 HR/122 RBI.",
-        org_color: "#005A9C",
+        transactions: "Apr 19, 2026: MLB debut with Dodgers. Hit .218 with 3 HR and 12 RBI in 20 games. Sep 16, 2026: Designated for assignment. Sep 22, 2026: Contract sold to the Chunichi Dragons of Japan's NPB, where he is set to play in 2027.",
+        org_color: "#0b4ea2",
         mlbId: 669899,
-        statGroup: "hitting"
+        statGroup: "hitting",
+        org_note: "Nippon Professional Baseball (Japan)",
+        career_level: "Minor League"
       },
       {
         name: "Tyler Mattison",
         number: null,
         position: "RHP",
         bats_throws: "R/R",
-        height: "6'5\"",
-        weight: 225,
-        age: 26,
+        height: "6'4\"",
+        weight: 235,
         born: "9/05/1999",
         birthplace: "Fort Ann, NY",
         draft: "2021, DET, Rd 4",
         college: "Bryant",
         debut: null,
-        current_team: "Toledo Mud Hens",
-        org: "Detroit Tigers",
-        level: "AAA",
-        status: "Active",
+        current_team: "Free Agent",
+        org: null,
+        level: "Free Agent",
+        status: "Free Agent",
         type: "pitcher",
-        career_stats: { W: 16, L: 5, ERA: "3.58", G: 105, SV: 10, IP: "138.1", SO: 189, WHIP: "1.28" },
+        career_stats: { W: 20, L: 6, ERA: "3.64", G: 150, SV: 13, IP: "192.2", SO: 252, WHIP: "1.34" },
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/694331/headshot/silo/current",
         mlb_url: "https://www.mlb.com/player/tyler-mattison-694331",
-        transactions: "Dec 2025: Signed MiLB deal with Tigers. 2026 ST: 2.70 ERA in 3.1 IP.",
-        org_color: "#0C2340",
+        transactions: "2026: 4-1, 3.81 ERA, 63 K in 45 games at AAA Toledo. Nov 2, 2026: Elected free agency after the season.",
+        org_color: "#4b5563",
         mlbId: 694331,
-        statGroup: "pitching"
+        statGroup: "pitching",
+        last_org: "Detroit Tigers",
+        career_level: "Minor League"
       },
       {
         name: "Tyler Schoff",
         number: null,
         position: "RHP",
         bats_throws: "R/R",
-        height: "6'2\"",
-        weight: 200,
-        age: 27,
+        height: "6'4\"",
+        weight: 220,
         born: "12/06/1998",
         birthplace: "Lee Center, NY",
         draft: "UDFA, WSH (2021)",
         college: "Bryant",
         debut: null,
-        current_team: "Washington Nationals org",
-        org: "Washington Nationals",
-        level: "MiLB",
-        status: "Injured — Full Season",
+        current_team: "Rome Emperors",
+        org: "Atlanta Braves",
+        level: "High-A",
+        status: "Active",
         type: "pitcher",
-        career_stats: { W: 18, L: 8, ERA: "4.28", G: 128, SV: 14, IP: "176.2", SO: 211, WHIP: "1.34" },
+        career_stats: { W: 20, L: 13, ERA: "4.42", G: 158, SV: 17, IP: "220.0", SO: 243, WHIP: "1.35" },
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/694887/headshot/silo/current",
         mlb_url: "https://www.milb.com/player/tyler-schoff-694887",
-        transactions: "Currently on injured list (full-season). Last pitched in 2025 with Nationals org.",
-        org_color: "#AB0003",
+        transactions: "May 2026: Returned to the mound after 2025 lat surgery. Jun 20, 2026: Traded to Braves from Nationals and assigned to High-A Rome. 2026: 2-5, 4.98 ERA in 30 games across two levels.",
+        org_color: "#CE1141",
         mlbId: 694887,
-        statGroup: "pitching"
+        statGroup: "pitching",
+        career_level: "Minor League"
       },
       {
         name: "Brett Wichrowski",
         number: null,
         position: "RHP",
-        bats_throws: "R/R",
-        height: "6'4\"",
-        weight: 215,
-        age: 23,
+        bats_throws: "L/R",
+        height: "6'2\"",
+        weight: 177,
         born: "8/15/2002",
         birthplace: "Voorhees, NJ",
         draft: "2023, MIL, Rd 13",
         college: "Bryant",
         debut: null,
-        current_team: "Biloxi Shuckers",
+        current_team: "Nashville Sounds",
         org: "Milwaukee Brewers",
-        level: "AA",
+        level: "AAA",
         status: "Active",
         type: "pitcher",
-        career_stats: { W: 3, L: 6, ERA: "3.44", G: 22, SV: 0, IP: "99.1", SO: 72, WHIP: "1.38" },
+        career_stats: { W: 13, L: 14, ERA: "4.52", G: 72, SV: 0, IP: "269.0", SO: 239, WHIP: "1.38" },
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/814489/headshot/silo/current",
         mlb_url: "https://www.milb.com/player/brett-wichrowski-814489",
-        transactions: "2025: 3-6, 3.44 ERA in 99.1 IP at AA Biloxi. Selected for Brewers Spring Breakout 2026.",
+        transactions: "Jun 4, 2026: Promoted to AAA Nashville from AA Biloxi. Spent Jun 20 to Jul 24 on the injured list. 2026: 8-4, 6.58 ERA, 85 K in 80.2 IP across both levels.",
         org_color: "#FFC52F",
         mlbId: 814489,
-        statGroup: "pitching"
+        statGroup: "pitching",
+        career_level: "Minor League"
       },
       {
         name: "Coleman Picard",
@@ -1246,22 +1257,24 @@
         bats_throws: "R/R",
         height: "6'2\"",
         weight: 185,
-        age: 24,
         born: "10/27/2001",
         birthplace: "Worcester, MA",
         draft: "2023, KC, Rd 6",
         college: "Bryant",
         debut: null,
-        current_team: "Kansas City Royals org",
+        current_team: "Northwest Arkansas Naturals",
         org: "Kansas City Royals",
-        level: "Rookie/A",
-        status: "Active (returning from injury)",
+        level: "AA",
+        status: "Active",
         type: "pitcher",
-        career_stats: { W: 0, L: 0, ERA: "3.52", G: 5, SV: 0, IP: "7.2", SO: 15, WHIP: "1.30" },
+        career_stats: { W: 2, L: 2, ERA: "3.03", G: 27, SV: 3, IP: "74.1", SO: 74, WHIP: "1.10" },
         headshot_url: "https://img.mlbstatic.com/mlb-photos/image/upload/w_180,q_100/v1/people/814537/headshot/silo/current",
         mlb_url: "https://www.milb.com/player/coleman-picard-814537",
-        transactions: "Nov 2025: Activated from 60-day IL. Drafted 6th round 2023. Returning from injuries.",
-        org_color: "#004687"
+        transactions: "Healthy again in 2026: 2-2, 2.97 ERA, 59 K in 66.2 IP across four levels. Sep 8, 2026: Promoted to AA Northwest Arkansas, where he threw 4 hitless innings in his only outing.",
+        org_color: "#004687",
+        mlbId: 814537,
+        statGroup: "pitching",
+        career_level: "Minor League"
       }
     ];
 
@@ -1276,38 +1289,15 @@
       "Kansas City Royals": "KC"
     };
 
-    // ===== MILB/MLB TEAM ABBREVIATION MAP =====
-    const TEAM_ABBREV = {
-      "Worcester Red Sox": "WOR", "Gwinnett Stripers": "GWN", "Oklahoma City Comets": "OKC",
-      "Toledo Mud Hens": "TOL", "Rochester Red Wings": "ROC", "Biloxi Shuckers": "BIL",
-      "Syracuse Mets": "SYR", "Norfolk Tides": "NOR", "Charlotte Knights": "CLT",
-      "Durham Bulls": "DUR", "Scranton/Wilkes-Barre RailRiders": "SWB",
-      "Louisville Bats": "LOU", "Indianapolis Indians": "IND", "Memphis Redbirds": "MEM",
-      "Nashville Sounds": "NAS", "Iowa Cubs": "IOW", "Jacksonville Jumbo Shrimp": "JAX",
-      "Lehigh Valley IronPigs": "LHV", "Buffalo Bisons": "BUF", "Omaha Storm Chasers": "OMA",
-      "St. Paul Saints": "STP", "Round Rock Express": "RRE", "Sugar Land Space Cowboys": "SLC",
-      "Las Vegas Aviators": "LVA", "Sacramento River Cats": "SAC", "Tacoma Rainiers": "TAC",
-      "Reno Aces": "REN", "Albuquerque Isotopes": "ABQ", "El Paso Chihuahuas": "ELP",
-      "Salt Lake Bees": "SLB", "Portland Sea Dogs": "POR", "Binghamton Rumble Ponies": "BNG",
-      "Somerset Patriots": "SOM", "Hartford Yard Goats": "HFD", "New Hampshire Fisher Cats": "NH",
-      "Reading Fightin Phils": "REA", "Akron RubberDucks": "AKR", "Erie SeaWolves": "ERI",
-      "Harrisburg Senators": "HBG", "Richmond Flying Squirrels": "RIC",
-      "Pensacola Blue Wahoos": "PNS", "Mississippi Braves": "MSB", "Montgomery Biscuits": "MGM",
-      "Chattanooga Lookouts": "CHA", "Birmingham Barons": "BIR", "Tennessee Smokies": "TNS",
-      "Rocket City Trash Pandas": "RC", "Amarillo Sod Poodles": "AMA",
-      "Corpus Christi Hooks": "CC", "Frisco RoughRiders": "FRI", "Midland RockHounds": "MID",
-      "San Antonio Missions": "SA", "Wichita Wind Surge": "WIC", "Tulsa Drillers": "TUL",
-      "Arkansas Travelers": "ARK", "Springfield Cardinals": "SGF"
-    };
-
-    function getTeamAbbrev(teamName) {
-      if (!teamName) return '???';
-      return TEAM_ABBREV[teamName] || teamName.substring(0, 3).toUpperCase();
+    function getTeamAbbrev(team) {
+      if (!team) return '???';
+      return team.abbreviation || team.name.substring(0, 3).toUpperCase();
     }
 
     // ===== FILTER CONFIG =====
     const FILTERS = [
       { key: "all", label: "All" },
+      { key: "mlb", label: "MLB" },
       { key: "aaa", label: "AAA" },
       { key: "aa", label: "AA" },
       { key: "pitchers", label: "Pitchers" },
@@ -1319,6 +1309,7 @@
     // ===== HELPER FUNCTIONS =====
     function getFilteredPlayers(filter) {
       switch (filter) {
+        case "mlb": return PLAYERS.filter(p => p.level === "MLB");
         case "aaa": return PLAYERS.filter(p => p.level === "AAA");
         case "aa": return PLAYERS.filter(p => p.level === "AA");
         case "pitchers": return PLAYERS.filter(p => p.type === "pitcher");
@@ -1333,6 +1324,7 @@
 
     function getLevelBadgeClass(player) {
       if (player.status.toLowerCase().includes('injured')) return 'injured';
+      if (player.level === 'Free Agent') return 'free-agent';
       if (player.level === 'AAA') return 'aaa';
       if (player.level === 'AA') return 'aa';
       if (player.level === 'MLB') return 'mlb';
@@ -1348,6 +1340,21 @@
       return ORG_ABBREV[org] || org;
     }
 
+    // Line under the team name: parent club, league, or last club for free agents
+    function getOrgLine(player) {
+      if (!player.org) return `Last with ${player.last_org} (${getOrgAbbrev(player.last_org)})`;
+      if (player.org_note) return player.org_note;
+      return `${player.org} (${getOrgAbbrev(player.org)})`;
+    }
+
+    // Age from a "M/D/YYYY" birth date, so it never goes stale
+    function getAge(born) {
+      const [m, d, y] = born.split('/').map(Number);
+      const now = new Date();
+      const hadBirthday = now.getMonth() + 1 > m || (now.getMonth() + 1 === m && now.getDate() >= d);
+      return now.getFullYear() - y - (hadBirthday ? 0 : 1);
+    }
+
     function getInitials(name) {
       return name.split(' ').map(n => n[0]).join('');
     }
@@ -1355,14 +1362,14 @@
     // ===== RENDER FUNCTIONS =====
     function renderHeroStats() {
       const totalPlayers = PLAYERS.length;
-      const orgs = new Set(PLAYERS.map(p => p.org)).size;
+      const orgs = new Set(PLAYERS.map(p => p.org).filter(Boolean)).size;
       const pitchers = PLAYERS.filter(p => p.type === 'pitcher').length;
       const position = PLAYERS.filter(p => p.type === 'position').length;
 
       document.getElementById('heroStats').innerHTML = `
         <div class="hero-stat">
           <div class="hero-stat-value">${totalPlayers}</div>
-          <div class="hero-stat-label">Active Pros</div>
+          <div class="hero-stat-label">Alumni Tracked</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-value">${orgs}</div>
@@ -1426,43 +1433,69 @@
     }
 
     // ===== LIVE STATS FETCH =====
-    const SPORT_IDS = [11, 12, 13, 14, 1]; // AAA first, then AA, High-A, A, MLB
+    const LEVELS = [
+      { sportId: 1, label: 'MLB' },
+      { sportId: 11, label: 'AAA' },
+      { sportId: 12, label: 'AA' },
+      { sportId: 13, label: 'High-A' },
+      { sportId: 14, label: 'Single-A' },
+      { sportId: 16, label: 'Rookie' }
+    ];
+    const STATS_API = 'https://statsapi.mlb.com/api/v1';
 
+    async function fetchJson(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Stats request failed: ${res.status}`);
+      return res.json();
+    }
+
+    // One player's regular-season stats at every level he played in a given year
+    async function fetchSeason(player, season) {
+      const url = (type, sportId) =>
+        `${STATS_API}/people/${player.mlbId}/stats?stats=${type}&group=${player.statGroup}&season=${season}&sportId=${sportId}&hydrate=team`;
+      const getSplits = data => (data.stats && data.stats[0] && data.stats[0].splits) || [];
+
+      const results = await Promise.all(LEVELS.map(async level => {
+        const [seasonData, logData] = await Promise.all([
+          fetchJson(url('season', level.sportId)),
+          fetchJson(url('gameLog', level.sportId))
+        ]);
+        const splits = getSplits(seasonData);
+        // With several teams at one level, the API adds a combined split that has no team
+        const total = splits.find(s => !s.team) || splits[0];
+        return { label: level.label, stat: total ? total.stat : null, logs: getSplits(logData) };
+      }));
+
+      return {
+        season,
+        levels: results.filter(r => r.stat),
+        gameLogs: results.flatMap(r => r.logs).sort((x, y) => x.date.localeCompare(y.date))
+      };
+    }
+
+    // Use the current year once the player has appeared in a game, otherwise last year
     async function fetchPlayerStats(player) {
-      if (!player.mlbId) return null;
-      const { mlbId, statGroup } = player;
-      const base = 'https://statsapi.mlb.com/api/v1';
+      const year = new Date().getFullYear();
+      const current = await fetchSeason(player, year);
+      if (current.levels.length || current.gameLogs.length) return current;
+      return fetchSeason(player, year - 1);
+    }
 
-      for (const sportId of SPORT_IDS) {
-        try {
-          const [seasonRes, gameLogRes] = await Promise.all([
-            fetch(`${base}/people/${mlbId}/stats?stats=season&group=${statGroup}&season=2026&sportId=${sportId}`),
-            fetch(`${base}/people/${mlbId}/stats?stats=gameLog&group=${statGroup}&season=2026&sportId=${sportId}`)
-          ]);
-
-          if (!seasonRes.ok || !gameLogRes.ok) continue;
-
-          const [seasonData, gameLogData] = await Promise.all([
-            seasonRes.json(),
-            gameLogRes.json()
-          ]);
-
-          const seasonSplits = (seasonData.stats && seasonData.stats[0] && seasonData.stats[0].splits) || [];
-          const gameLogSplits = (gameLogData.stats && gameLogData.stats[0] && gameLogData.stats[0].splits) || [];
-
-          // Use first sportId that returns any data
-          if (seasonSplits.length > 0 || gameLogSplits.length > 0) {
-            const seasonStats = seasonSplits.length > 0 ? seasonSplits[0].stat : null;
-            const gameLogs = gameLogSplits; // already sorted by date from API
-            return { seasonStats, gameLogs };
-          }
-        } catch (err) {
-          // Network error on this sportId, try next
-          continue;
-        }
+    // The header switches to the new year once any tracked player has appeared in a game
+    async function updateSeasonLabel() {
+      const year = new Date().getFullYear();
+      const label = document.getElementById('seasonLabel');
+      label.textContent = `${year - 1} Season Tracker`;
+      const ids = PLAYERS.map(p => p.mlbId).join(',');
+      try {
+        const results = await Promise.all(LEVELS.map(level =>
+          fetchJson(`${STATS_API}/people?personIds=${ids}&hydrate=stats(group=[hitting,pitching],type=[season],season=${year},sportId=${level.sportId})`)));
+        const started = results.some(r => (r.people || []).some(p =>
+          (p.stats || []).some(s => s.splits && s.splits.length > 0)));
+        if (started) label.textContent = `${year} Season Tracker`;
+      } catch (err) {
+        // Keep last season's label if the stats service can't be reached
       }
-
-      return { seasonStats: null, gameLogs: [] };
     }
 
     // Stats cache keyed by mlbId
@@ -1486,21 +1519,11 @@
 
       const inner = dropdown.querySelector('.stats-dropdown-inner');
 
-      // Coleman Picard — no mlbId
-      if (!player.mlbId) {
-        inner.innerHTML = `
-          <div style="font-size:12px;color:var(--gray-400);padding:10px 0;">
-            Stats not available — player not yet in MLB Stats system.
-          </div>
-        `;
-        return;
-      }
-
       // Return cached result without re-fetching
       if (statsCache.has(player.mlbId)) {
         const cached = statsCache.get(player.mlbId);
-        inner.innerHTML = renderSeasonSummary(player, cached.seasonStats)
-          + renderGameLog(player, cached.gameLogs)
+        inner.innerHTML = renderSeasonSummary(player, cached.stats)
+          + renderGameLog(player, cached.stats)
           + renderLastUpdated(cached.fetchedAt);
         return;
       }
@@ -1520,13 +1543,10 @@
       try {
         const result = await fetchPlayerStats(player);
         const fetchedAt = new Date();
-        const seasonStats = result ? result.seasonStats : null;
-        const gameLogs = result ? result.gameLogs : [];
+        statsCache.set(player.mlbId, { stats: result, fetchedAt });
 
-        statsCache.set(player.mlbId, { seasonStats, gameLogs, fetchedAt });
-
-        inner.innerHTML = renderSeasonSummary(player, seasonStats)
-          + renderGameLog(player, gameLogs)
+        inner.innerHTML = renderSeasonSummary(player, result)
+          + renderGameLog(player, result)
           + renderLastUpdated(fetchedAt);
       } catch (err) {
         inner.innerHTML = `
@@ -1544,20 +1564,21 @@
       return `<div style="font-size:11px;color:var(--gray-400);padding-top:10px;text-align:right;">Updated: ${formatted}</div>`;
     }
 
-    function renderSeasonSummary(player, seasonStats) {
-      if (!seasonStats) {
-        const noDataMsg = player.type === 'pitcher'
-          ? 'No 2026 stats yet'
-          : 'No 2026 stats yet';
-        return `<div class="season-summary-title">2026 Season Stats</div>
-          <div style="font-size:12px;color:var(--gray-400);padding:6px 0 10px;">${noDataMsg}</div>`;
+    function renderSeasonSummary(player, stats) {
+      if (!stats.levels.length) {
+        return `<div class="season-summary-title">${stats.season} Season Stats</div>
+          <div style="font-size:12px;color:var(--gray-400);padding:6px 0 10px;">No ${stats.season} stats available</div>`;
       }
-      const s = seasonStats;
+      return stats.levels.map(level => renderLevelSummary(player, level, stats.season)).join('');
+    }
+
+    function renderLevelSummary(player, level, season) {
+      const s = level.stat;
       if (player.type === 'pitcher') {
         const wins = s.wins != null ? s.wins : 0;
         const losses = s.losses != null ? s.losses : 0;
         return `
-          <div class="season-summary-title">2026 Season Stats</div>
+          <div class="season-summary-title">${season} Season Stats — ${level.label}</div>
           <div class="season-summary-row">
             <div class="season-stat-item"><div class="season-stat-value">${wins}-${losses}</div><div class="season-stat-label">W-L</div></div>
             <div class="season-stat-item"><div class="season-stat-value">${s.era || '—'}</div><div class="season-stat-label">ERA</div></div>
@@ -1571,7 +1592,7 @@
         `;
       } else {
         return `
-          <div class="season-summary-title">2026 Season Stats</div>
+          <div class="season-summary-title">${season} Season Stats — ${level.label}</div>
           <div class="season-summary-row">
             <div class="season-stat-item"><div class="season-stat-value">${s.gamesPlayed || 0}</div><div class="season-stat-label">G</div></div>
             <div class="season-stat-item"><div class="season-stat-value">${s.atBats || 0}</div><div class="season-stat-label">AB</div></div>
@@ -1604,17 +1625,13 @@
       return months[parseInt(parts[1], 10) - 1] || parts[1];
     }
 
-    function renderGameLog(player, gameLogs) {
-      const logs = gameLogs || [];
+    function renderGameLog(player, stats) {
+      const logs = stats.gameLogs;
 
       if (logs.length === 0) {
-        const isInjured = player.status.toLowerCase().includes('injured');
-        const emptyMsg = isInjured
-          ? 'No games played — Injured List'
-          : "No games played yet — season hasn't started";
         return `
-          <div class="game-log-title">2026 Game Log</div>
-          <div class="game-log-empty">${emptyMsg}</div>
+          <div class="game-log-title">${stats.season} Game Log</div>
+          <div class="game-log-empty">No games played</div>
         `;
       }
 
@@ -1645,8 +1662,8 @@
         group.forEach(split => {
           const s = split.stat;
           const dateDisplay = formatGameDate(split.date);
-          const teamAbbr = getTeamAbbrev(split.team && split.team.name);
-          const oppAbbr = getTeamAbbrev(split.opponent && split.opponent.name);
+          const teamAbbr = getTeamAbbrev(split.team);
+          const oppAbbr = getTeamAbbrev(split.opponent);
           const oppDisplay = split.isHome ? `vs ${oppAbbr}` : `@ ${oppAbbr}`;
           let cells;
           if (isPitcher) {
@@ -1704,7 +1721,7 @@
       });
 
       return `
-        <div class="game-log-title">2026 Game Log</div>
+        <div class="game-log-title">${stats.season} Game Log</div>
         <div class="game-log-scroll">
           <table class="game-log-table">
             <thead><tr>${headerHTML}</tr></thead>
@@ -1717,7 +1734,6 @@
     function renderPlayerCard(player, index) {
       const badgeClass = getLevelBadgeClass(player);
       const badgeText = getLevelBadgeText(player);
-      const orgAbbrev = getOrgAbbrev(player.org);
       const initials = getInitials(player.name);
       const numberDisplay = player.number ? `<span class="card-player-number">#${player.number}</span>` : '';
       const debutDisplay = player.debut ? `<div class="bio-row"><span class="bio-label">MLB Debut</span><span class="bio-value">${player.debut}</span></div>` : '';
@@ -1741,7 +1757,7 @@
                 <span>${player.position}</span>
                 <span>${player.bats_throws}</span>
                 <span>${player.height}, ${player.weight} lbs</span>
-                <span>Age ${player.age}</span>
+                <span>Age ${getAge(player.born)}</span>
               </div>
             </div>
           </div>
@@ -1750,12 +1766,12 @@
             <div class="card-team">
               <div>
                 <div class="card-team-name">${player.current_team}</div>
-                <div class="card-team-org">${player.org} (${orgAbbrev})</div>
+                <div class="card-team-org">${getOrgLine(player)}</div>
               </div>
             </div>
 
             <div class="card-stats">
-              <div class="card-stats-title">Career Stats</div>
+              <div class="card-stats-title">${player.career_level} Career Stats</div>
               ${renderStatsRow(player)}
               ${awardDisplay}
             </div>
@@ -1851,6 +1867,7 @@
       renderHeroStats();
       renderFilters();
       renderPlayers();
+      updateSeasonLabel();
     });
   </script>
 </body>
